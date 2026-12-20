@@ -81,7 +81,7 @@
     toggle('#vt-auto', on => v.setAuto(on));
     U.qs('#vt-reset').addEventListener('click', () => v.reset());
     U.qs('#vt-sim').addEventListener('click', () => {
-      const dur = 6; v.simulate(dur); U.qs('#vt-sim').classList.add('on');
+      const dur = 6; v.simulate(dur); U.track('print_sim', { model: m.id }); U.qs('#vt-sim').classList.add('on');
       const ov = U.qs('#sim-overlay'), pct = U.qs('#sim-pct'); ov.classList.add('on');
       const t0 = performance.now();
       (function step(t) { const k = Math.min(1, (t - t0) / (dur * 1000)); pct.textContent = Math.round(k * 100) + '%'; if (k < 1) requestAnimationFrame(step); })(t0);

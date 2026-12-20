@@ -1,0 +1,34 @@
+name: 🎨 Creator request
+description: Add, update or remove a listing of your model.
+title: "[Creator] "
+labels: ["creator"]
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: What would you like?
+      options: ["Add my model(s)", "Fix a listing", "Remove a listing"]
+    validations: { required: true }
+  - type: input
+    id: model
+    attributes:
+      label: Link to the model on its original platform
+      placeholder: https://www.printables.com/model/...
+    validations: { required: true }
+  - type: input
+    id: profile
+    attributes:
+      label: Your creator profile
+      placeholder: https://makerworld.com/en/@yourname
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What should change? (For removals, no reason needed.)
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am the creator of this model, or authorised to act for them.
+          required: true

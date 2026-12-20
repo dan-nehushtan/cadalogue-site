@@ -1,0 +1,18 @@
+name: 📚 Suggest a library
+description: A model site CADalogue should search.
+title: "[Library] "
+labels: ["library"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Library name }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: Website, placeholder: "https://" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+      description: What kind of models is it best for?

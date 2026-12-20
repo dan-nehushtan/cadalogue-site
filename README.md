@@ -1,67 +1,78 @@
-# CADalogue catalogue site (v0)
+<div align="center">
 
-One hub for every printable CAD model. A fast, modern front door to Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab.
+<img src="assets/icon-512.png" width="84" alt="CADalogue logo">
 
-Plain HTML, CSS and JavaScript with no build step. Three.js (from a CDN) draws every model preview procedurally, so there are no image files.
+# CADalogue
 
-## Run it
+### Every CAD model. One search.
 
-Either double-click `index.html`, or serve the folder (better, because it matches how it runs online):
+Search **Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab** at once. Every model gets a 3D preview and filters built for 3D printing.
 
-```
-cd site
-python -m http.server 8000
-```
+**[Open CADalogue →](https://dan-nehushtan.github.io/cadalogue-site/)**
 
-Then open http://localhost:8000.
+[![Live site](https://img.shields.io/badge/live-open%20the%20site-ff3d7f?style=for-the-badge)](https://dan-nehushtan.github.io/cadalogue-site/)
+[![GitHub stars](https://img.shields.io/github/stars/dan-nehushtan/cadalogue-site?style=for-the-badge&color=ffb703&label=stars)](https://github.com/dan-nehushtan/cadalogue-site/stargazers)
+[![Discussions](https://img.shields.io/github/discussions/dan-nehushtan/cadalogue-site?style=for-the-badge&color=7b61ff)](https://github.com/dan-nehushtan/cadalogue-site/discussions)
 
-## Pages
+<img src="assets/og.png" alt="CADalogue: every CAD model, one search" width="820">
 
-| Page | What it does |
+</div>
+
+## Why
+
+Finding one printable file today means opening eight tabs. One site has the STL, another has the print-ready 3MF, a third has the STEP you need to edit it, and a fourth charges £4 for something free elsewhere. The big libraries also feel dated: slow pages, cluttered grids, and no way to filter by "prints without supports" or "fits my bed".
+
+CADalogue is the front door to all of them.
+
+## Features
+
+- **One search, every library.** Results from the catalogue, plus one-click searches on all 8 major sites.
+- **Filters for printing.** Free or paid, no supports needed, print time, difficulty, and file format (STL, 3MF, STEP).
+- **3D preview of every model.** Rotate, zoom, change filament colour, show layer lines, and watch a simulated print.
+- **Compare sources.** See where each model lives, its licence and its formats, side by side.
+- **Collections.** Hand-picked shortlists, from "your first week with a printer" to "game night".
+- **Fast and private.** No account, no tracking cookies. Press `Ctrl K` anywhere to search.
+
+## Screenshots
+
+| Home | Explore |
 | --- | --- |
-| `index.html` | Hero with a 3D "printing" animation, live search suggestions, source marquee, categories, trending rail, collections, new uploads |
-| `explore.html` | The catalogue: search, filters (category, source, price, difficulty, supports, format), sort, grid/list view; the filters are kept in the URL. Includes "search this on every library" links |
-| `model.html?id=…` | Interactive 3D viewer (rotate, zoom, layer lines, wireframe, filament colours, **print simulation**), where to get it, print settings, licence, related models |
-| `collections.html` | Curated shortlists; `?c=<id>` opens one |
-| `sources.html` | The 8 libraries, plus one box that searches all of them |
-| `about.html` | Problem, comparison, roadmap, creators |
+| <img src="assets/screens/home.jpg" alt="Home page"> | <img src="assets/screens/explore.jpg" alt="Explore with filters"> |
+| **Model page with 3D viewer** | **Collections** |
+| <img src="assets/screens/model.jpg" alt="Model page"> | <img src="assets/screens/collections.jpg" alt="Collections"> |
 
-Everywhere: `Ctrl K` (or `/`) opens the command palette, the heart saves models to "Your shelf" (stored in the browser), and the sun/moon button switches the theme.
+## ⭐ Like it?
 
-## Files
+If CADalogue saved you a few tabs, **[star this repo](https://github.com/dan-nehushtan/cadalogue-site)**. It helps other makers find it.
 
-```
-site/
-  *.html                 pages
-  assets/css/style.css   design system + all components
-  assets/js/data.js      sources, categories, models, collections   ← edit the catalogue here
-  assets/js/shapes.js    3D engine: procedural meshes, thumbnails, viewer, hero
-  assets/js/ui.js        header/footer, palette, cards, saved, theme, animations
-  assets/js/pages/*.js   one script per page
-```
+## Get in touch
 
-## What's real and what's sample data
+| | |
+| --- | --- |
+| 💬 Ideas, questions, feedback | [Start a discussion](https://github.com/dan-nehushtan/cadalogue-site/discussions) |
+| 📚 A library we should add | [Suggest a library](https://github.com/dan-nehushtan/cadalogue-site/issues/new?template=suggest-library.yml) |
+| 🎨 Creators: add, fix or remove a listing | [Creator request](https://github.com/dan-nehushtan/cadalogue-site/issues/new?template=creator-request.yml) |
+| 🐛 Something's broken | [Report a bug](https://github.com/dan-nehushtan/cadalogue-site/issues/new?template=bug.yml) |
 
-- **Real:** every "Find on / Search on <library>" link opens that site's live search results.
-- **Sample:** the 59 catalogue entries describe common model types, but their creators, stats and print settings are placeholders. The footer says this on every page.
+## Roadmap
 
-## Next steps (v1: the live index)
+- [x] **v0: the front door.** Catalogue UI, filters, 3D previews, collections, cross-library search
+- [ ] **v1: the live index.** Real listings pulled from each platform, de-duplicated across sites
+- [ ] **v2: print-readiness scores.** Overhang, wall-thickness and bed-fit checks as exact filters
+- [ ] **v3: design → print.** Can't find it? Describe it, and CADalogue designs it for you
 
-1. **Indexer:** a scheduled job that pulls model metadata (title, creator, URL, licence, formats, thumbnails, stats) from each platform's public API or feed, where its terms allow. Store only metadata and link back; never re-host files.
-2. **Search:** load the records into Meilisearch or Typesense; swap `CATALOG.MODELS` for an API call (same fields as `data.js`).
-3. **De-duplication:** group the same model across platforms (title plus creator plus mesh hash) to fill "Available on".
-4. **Print-readiness:** analyse meshes for overhangs and bed fit, which turns the supports and size filters into exact values.
+## A note on the catalogue
 
-## Live site
+This preview uses **sample entries** to show the experience. Their creators, stats and print settings are placeholders. The "Search on …" links are live and open real results on each library. CADalogue never re-hosts files: every click goes back to the creator's original page.
 
-**https://dan-nehushtan.github.io/cadalogue-site/**
+## Run it locally
 
-The main CADalogue repo is private, so GitHub Pages runs from a separate **public** repo, [`dan-nehushtan/cadalogue-site`](https://github.com/dan-nehushtan/cadalogue-site), that only ever contains this `site/` folder. Edit the site here, commit, then republish from the CADalogue repo root:
+Plain HTML, CSS and JavaScript with no build step. The 3D previews are drawn procedurally with [three.js](https://threejs.org).
 
-```
-git remote add site-public https://github.com/dan-nehushtan/cadalogue-site.git   # first time only
-git subtree split --prefix site -b site-publish
-git push site-public site-publish:main
+```bash
+python -m http.server 8000   # then open http://localhost:8000
 ```
 
-GitHub Pages updates about a minute later. Don't edit the public repo directly: the next publish will overwrite it.
+---
+
+<div align="center"><sub>© 2026 CADalogue. All rights reserved. Model names and files belong to their creators and platforms.</sub></div>

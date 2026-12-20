@@ -582,3 +582,26 @@ h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -.03em; line-heigh
 .byline .avatar { color: #fff; font-size: 15px; }
 .palette-item img:not([src]), .suggest img:not([src]), .drawer-item img:not([src]), .coll-card img:not([src]) { visibility: hidden; }
 @media (max-width: 960px) { .hero { padding-top: 0; min-height: 0; } .hero-stage { aspect-ratio: 5 / 4; max-width: 460px; margin-bottom: -6px; } }
+
+/* GitHub star pill */
+.gh-star { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text-2); font-size: 13px; font-weight: 600; transition: color .2s, border-color .2s, transform .2s var(--ease); }
+.gh-star svg { width: 16px; height: 16px; transition: transform .4s var(--ease), color .2s; }
+.gh-star:hover { color: var(--text); border-color: #ffb703; transform: translateY(-1px); }
+.gh-star:hover svg { color: #ffb703; fill: #ffb703; transform: rotate(72deg) scale(1.1); }
+.gh-star b { font: 600 12px var(--mono); padding-left: 8px; border-left: 1px solid var(--line-2); color: var(--text); }
+@media (max-width: 1100px) { .gh-star span { display: none; } .gh-star { padding: 0 11px; } }
+@media (max-width: 640px) { .gh-star { display: none; } }
+/* legal / contact */
+.prose { max-width: 760px; }
+.prose h2 { font-size: 26px; margin: 42px 0 12px; }
+.prose p, .prose li { color: var(--text-2); font-size: 16px; }
+.prose a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.contact-card { padding: 26px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); transition: transform .4s var(--ease), border-color .3s; display: flex; flex-direction: column; gap: 10px; }
+.contact-card:hover { transform: translateY(-4px); border-color: var(--line-2); }
+.contact-card .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--grad-soft); color: var(--text); }
+.contact-card .ic svg { width: 22px; height: 22px; }
+.contact-card h3 { font-size: 19px; }
+.contact-card p { margin: 0; color: var(--text-2); font-size: 14px; flex: 1; }
+.contact-card .link-arrow { font-size: 14px; }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }

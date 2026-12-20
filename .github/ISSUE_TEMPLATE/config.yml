@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Ideas, questions and feedback
+    url: https://github.com/dan-nehushtan/cadalogue-site/discussions
+    about: Chat about features, libraries we should add, or anything else.
+  - name: 🌐 Open CADalogue
+    url: https://dan-nehushtan.github.io/cadalogue-site/
+    about: The live site.

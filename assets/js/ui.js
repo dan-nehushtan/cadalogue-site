@@ -5,6 +5,28 @@
   'use strict';
   const C = window.CATALOG;
 
+  /* ---------- site config ---------- */
+  const CONFIG = {
+    repo: 'https://github.com/dan-nehushtan/cadalogue-site',
+    repoApi: 'https://api.github.com/repos/dan-nehushtan/cadalogue-site',
+    discussions: 'https://github.com/dan-nehushtan/cadalogue-site/discussions',
+    newIssue: 'https://github.com/dan-nehushtan/cadalogue-site/issues/new/choose',
+    // Cookieless analytics (Umami Cloud). Paste the Website ID from cloud.umami.is to switch it on.
+    umamiWebsiteId: '',
+    umamiSrc: 'https://cloud.umami.is/script.js'
+  };
+  if (CONFIG.umamiWebsiteId && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') {
+    const sc = document.createElement('script');
+    sc.defer = true; sc.src = CONFIG.umamiSrc; sc.dataset.websiteId = CONFIG.umamiWebsiteId;
+    sc.onload = () => pending.splice(0).forEach(e => track(e[0], e[1]));
+    document.head.appendChild(sc);
+  }
+  const pending = [];
+  /** Send a custom analytics event (no-op until analytics is configured). */
+  function track(name, data) {
+    try { if (window.umami) window.umami.track(name, data); else if (CONFIG.umamiWebsiteId) pending.push([name, data]); } catch (e) { /* ignore */ }
+  }
+
   const s = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra || ''}>${d}</svg>`;
   const ICONS = {
     search: s('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
@@ -69,6 +91,7 @@
   const isSaved = id => saved.includes(id);
   function toggleSave(id) {
     const on = !isSaved(id);
+    track(on ? 'save' : 'unsave', { model: id });
     saved = on ? [id].concat(saved) : saved.filter(x => x !== id);
     store.set('cad-saved', saved);
     updateBadge(true);
@@ -224,6 +247,7 @@
         <nav class="nav" id="nav">${PAGES.slice(1).map(p => `<a href="${p.href}" class="${p.id === active ? 'active' : ''}">${p.label}</a>`).join('')}</nav>
         <div class="header-actions">
           <button class="kbd-search" id="open-palette" aria-label="Search">${ICONS.search}<span>Search 8 libraries…</span><kbd>Ctrl K</kbd></button>
+          <a class="gh-star" href="${CONFIG.repo}" target="_blank" rel="noopener" aria-label="Star CADalogue on GitHub">${ICONS.star}<span>Star</span><b id="gh-stars" hidden></b></a>
           <button class="icon-btn" id="theme-btn" aria-label="Toggle theme"></button>
           <button class="icon-btn" id="saved-btn" aria-label="Saved models">${ICONS.heart}<span class="badge" id="saved-badge">0</span></button>
           <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">${ICONS.menu}</button>
@@ -236,7 +260,7 @@
             <p style="max-width:320px;margin-top:14px">Every printable CAD model on the internet, in one fast, beautiful catalogue. Made for people who print.</p></div>
           <div><h4>Browse</h4><a href="explore.html">All models</a><a href="explore.html?sort=new">Newest</a><a href="explore.html?price=free">Free only</a><a href="collections.html">Collections</a></div>
           <div><h4>Categories</h4>${C.CATEGORIES.slice(0, 5).map(c => `<a href="explore.html?cat=${c.id}">${c.name}</a>`).join('')}</div>
-          <div><h4>CADalogue</h4><a href="sources.html">Sources</a><a href="about.html">About &amp; roadmap</a><a href="about.html#creators">For creators</a></div>
+          <div><h4>CADalogue</h4><a href="sources.html">Sources</a><a href="about.html">About &amp; roadmap</a><a href="about.html#contact">Contact</a><a href="about.html#creators">For creators</a><a href="privacy.html">Privacy</a><a href="${CONFIG.repo}" target="_blank" rel="noopener">★ Star on GitHub</a></div>
         </div>
         <div class="footer-bottom"><span>© ${new Date().getFullYear()} CADalogue. Models belong to their creators and stay on their original platforms.</span>
           <span class="demo-note">Preview build: sample catalogue, live source links</span></div>
@@ -264,6 +288,7 @@
     qs('#open-palette').addEventListener('click', () => openPalette());
     updateBadge(false);
     renderDrawer();
+    loadStars();
 
     // header + progress
     const header = qs('.site-header'), bar = qs('.scroll-progress');
@@ -286,12 +311,26 @@
       const a = e.target.closest('a'); if (!a || e.defaultPrevented) return;
       const href = a.getAttribute('href');
       if (!href || href.startsWith('#') || a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
-      if (/^https?:/.test(href) && a.host !== location.host) return;
+      if (/^https?:/.test(href) && a.host !== location.host) {
+        const src = C.SOURCES.find(x => a.host.endsWith(new URL(x.url).host.replace(/^www\./, '')));
+        track(src ? 'outbound_source' : 'outbound', { host: a.host, source: src ? src.id : undefined, page: document.body.dataset.page });
+        return;
+      }
       e.preventDefault(); document.body.classList.add('leaving');
       setTimeout(() => { location.href = a.href; }, 220);
     });
     addEventListener('pageshow', () => document.body.classList.remove('leaving'));
     requestAnimationFrame(() => requestAnimationFrame(() => { document.body.classList.add('ready'); reveal(); }));
+  }
+
+  function loadStars() {
+    const el = qs('#gh-stars'); if (!el || !window.fetch) return;
+    const cached = store.get('cad-stars', null);
+    const show = n => { if (n > 0) { el.textContent = fmt(n); el.hidden = false; } };
+    if (cached && Date.now() - cached.t < 3600e3) return show(cached.n);
+    fetch(CONFIG.repoApi).then(r => r.ok ? r.json() : null).then(d => {
+      if (d && typeof d.stargazers_count === 'number') { store.set('cad-stars', { n: d.stargazers_count, t: Date.now() }); show(d.stargazers_count); }
+    }).catch(() => {});
   }
 
   /* ---------- drawer ---------- */
@@ -368,5 +407,5 @@
   }
   function hl() { qsa('.palette-item').forEach(el => el.classList.toggle('hl', +el.dataset.i === palIdx)); const h = qs('.palette-item.hl'); if (h) h.scrollIntoView({ block: 'nearest' }); }
 
-  window.UI = { ICONS, esc, fmt, qs, qsa, store, shell, cardHTML, collCardHTML, hydrate, reveal, search, score, toast, toggleSave, isSaved, srcMono, openPalette, closeOverlays, loadThumb };
+  window.UI = { CONFIG, track, ICONS, esc, fmt, qs, qsa, store, shell, cardHTML, collCardHTML, hydrate, reveal, search, score, toast, toggleSave, isSaved, srcMono, openPalette, closeOverlays, loadThumb };
 })();

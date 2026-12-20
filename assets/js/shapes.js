@@ -523,6 +523,7 @@
         add(g, new T.BoxGeometry(0.2, 0.5, 0.2), m, [0, 0.0, -1.25]);
         add(g, new T.CylinderGeometry(0.6, 0.7, 0.12, 40), m, [0, -0.3, -1.25]);
       }
+      else g.rotation.x = PI / 2.4; // stand a bare propeller up so its blades face the camera
     },
     lattice(g, m, r, o) {
       const detail = o.detail || 0;

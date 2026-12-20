@@ -1,0 +1,17 @@
+name: 🐛 Something's broken
+description: Report a bug on the site.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes: { label: Page link, placeholder: "https://dan-nehushtan.github.io/cadalogue-site/..." }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: Browser and device, placeholder: "Chrome on Windows, Safari on iPhone…" }

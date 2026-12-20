@@ -114,8 +114,9 @@
 
   /* ---------- wire up ---------- */
   const qIn = U.qs('#ex-q'); qIn.value = S.q;
-  let t;
-  qIn.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { S.q = qIn.value.trim(); S.shown = 24; render(); }, 140); });
+  let t, tt;
+  const trackSearch = from => { clearTimeout(tt); if (S.q) tt = setTimeout(() => U.track('search', { q: S.q.toLowerCase().slice(0, 60), results: results().length, from }), from === 'url' ? 0 : 1200); };
+  qIn.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { S.q = qIn.value.trim(); S.shown = 24; render(); trackSearch('explore'); }, 140); });
   U.qs('#ex-form').addEventListener('submit', e => { e.preventDefault(); S.q = qIn.value.trim(); render(); });
   const sort = U.qs('#ex-sort'); sort.value = S.sort;
   sort.addEventListener('change', () => { S.sort = sort.value; render(); });
@@ -127,4 +128,5 @@
 
   buildFilters();
   render();
+  trackSearch('url');
 })();
