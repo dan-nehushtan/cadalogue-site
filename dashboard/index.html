@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADalogue HQ</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script>try { var t = localStorage.getItem('cad-theme'); document.documentElement.dataset.theme = t ? JSON.parse(t) : 'dark'; } catch (e) {}</script>
+</head>
+<body class="hq ready">
+  <div class="ambient" aria-hidden="true"><div class="grid-bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="grain"></div></div>
+
+  <aside class="hq-side" id="side">
+    <a class="logo" href="./"><span class="logo-mark"><svg viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b35"/><stop offset=".5" stop-color="#ff3d7f"/><stop offset="1" stop-color="#7b61ff"/></linearGradient></defs><path d="M16 2 28 9v14L16 30 4 23V9Z" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 9.5 22 13v6.5L16 23l-6-3.5V13Z" fill="url(#lg)" opacity=".9"/></svg></span><span>CAD<b>alogue</b> <em>HQ</em></span></a>
+    <nav class="hq-nav" id="hq-nav">
+      <a href="#overview" class="on"><i data-i="grid"></i>Overview</a>
+      <a href="#traffic"><i data-i="chart"></i>Traffic</a>
+      <a href="#media"><i data-i="play"></i>Media &amp; reels</a>
+      <a href="#launch"><i data-i="check"></i>Launch checklist</a>
+      <a href="#activity"><i data-i="git"></i>Updates</a>
+      <a href="#community"><i data-i="chat"></i>Community</a>
+      <a href="#domain"><i data-i="globe"></i>Domain</a>
+      <a href="#revenue"><i data-i="coin"></i>Revenue</a>
+    </nav>
+    <div class="hq-side-foot">
+      <a class="btn btn-primary btn-sm" id="open-site" href="../" target="_blank" rel="noopener">Open website ↗</a>
+      <span class="muted" id="data-updated"></span>
+    </div>
+  </aside>
+
+  <main class="hq-main">
+    <header class="hq-top">
+      <div>
+        <span class="eyebrow">Control room</span>
+        <h1>Good <span id="greet">day</span>, Dan.</h1>
+      </div>
+      <div class="hq-top-actions">
+        <span class="status-pill" id="status-pill"><span class="dot"></span><span id="status-text">Checking site…</span></span>
+        <a class="btn btn-ghost btn-sm" id="gh-link" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="icon-btn" id="refresh" aria-label="Refresh data" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+      </div>
+    </header>
+
+    <div class="deploy-banner" id="deploy-banner" hidden><span class="spinner"></span><span id="deploy-text">Publishing your latest change…</span></div>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="hq-section">
+      <div class="kpi-grid" id="kpis"></div>
+      <div class="hq-two">
+        <div class="panel">
+          <div class="panel-head"><h2>Live website</h2><a class="link-arrow" href="../" target="_blank" rel="noopener">Open ↗</a></div>
+          <div class="site-frame"><iframe src="../" title="Live CADalogue website" loading="lazy" tabindex="-1"></iframe><a class="site-frame-link" href="../" target="_blank" rel="noopener" aria-label="Open the website"></a></div>
+          <div class="page-links" id="page-links"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Launch progress</h2><a class="link-arrow" href="#launch">Checklist →</a></div>
+          <div class="progress-wrap" id="progress"></div>
+          <h3 class="mini-h">Up next</h3>
+          <ul class="next-list" id="next-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAFFIC -->
+    <section id="traffic" class="hq-section">
+      <div class="section-title"><h2>Traffic</h2><p>Visitors, people on the site right now, top pages, countries and searches.</p></div>
+      <div id="traffic-body"></div>
+    </section>
+
+    <!-- MEDIA -->
+    <section id="media" class="hq-section">
+      <div class="section-title"><h2>Media &amp; reels</h2><p>Everything ready to post. Click a video to play it, copy the caption, or download the file.</p></div>
+      <div class="media-grid" id="media-grid"></div>
+    </section>
+
+    <!-- LAUNCH -->
+    <section id="launch" class="hq-section">
+      <div class="section-title"><h2>Launch checklist</h2><p>Kept in <code>site/dashboard/data.json</code>. Claude ticks items off as they're done.</p></div>
+      <div class="check-grid" id="check-grid"></div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section id="activity" class="hq-section">
+      <div class="section-title"><h2>Updates</h2><p>Every change pushed from VS Code appears here, and the website redeploys automatically.</p></div>
+      <div class="hq-two">
+        <div class="panel">
+          <div class="panel-head"><h2>Changes per day</h2><span class="muted" id="commit-total"></span></div>
+          <div class="chart" id="commit-chart"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Deploys</h2><a class="link-arrow" id="actions-link" href="#" target="_blank" rel="noopener">All ↗</a></div>
+          <ul class="feed" id="deploys"></ul>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:20px">
+        <div class="panel-head"><h2>Recent changes</h2><a class="link-arrow" id="commits-link" href="#" target="_blank" rel="noopener">History ↗</a></div>
+        <ul class="feed" id="commits"></ul>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community" class="hq-section">
+      <div class="section-title"><h2>Community</h2><p>Stars, feedback and creator requests from GitHub.</p></div>
+      <div class="hq-two">
+        <div class="panel">
+          <div class="panel-head"><h2>Open requests</h2><a class="link-arrow" id="issues-link" href="#" target="_blank" rel="noopener">All ↗</a></div>
+          <ul class="feed" id="issues"></ul>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Social accounts</h2></div>
+          <ul class="feed" id="socials"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOMAIN -->
+    <section id="domain" class="hq-section">
+      <div class="section-title"><h2>Domain</h2><p id="domain-sub"></p></div>
+      <div class="domain-grid" id="domain-grid"></div>
+    </section>
+
+    <!-- REVENUE -->
+    <section id="revenue" class="hq-section">
+      <div class="section-title"><h2>Revenue <span class="soon">Coming soon</span></h2><p>Where money will come from once traffic grows.</p></div>
+      <div class="rev-hero panel"><div><span class="muted">Revenue this month</span><strong>£0.00</strong></div><div><span class="muted">All time</span><strong>£0.00</strong></div><div><span class="muted">Status</span><strong class="dim">Not started</strong></div></div>
+      <div class="rev-grid" id="rev-grid"></div>
+    </section>
+
+    <footer class="hq-foot muted">Live data from GitHub refreshes every minute. Plans and checklists come from <code>site/dashboard/data.json</code>. This page isn't linked from the site and is hidden from search engines, but anyone with the link can open it.</footer>
+  </main>
+
+  <div class="toasts" aria-live="polite"></div>
+  <div class="chart-tip" id="chart-tip" role="tooltip" hidden></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

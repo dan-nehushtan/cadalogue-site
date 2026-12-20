@@ -1,0 +1,253 @@
+{
+  "updated": "2026-12-20",
+  "site": {
+    "url": "https://dan-nehushtan.github.io/cadalogue-site/",
+    "repo": "dan-nehushtan/cadalogue-site",
+    "privateRepo": "dan-nehushtan/CADalogue"
+  },
+  "analytics": {
+    "provider": "Umami Cloud",
+    "websiteId": "",
+    "shareUrl": ""
+  },
+  "domain": {
+    "chosen": "",
+    "checked": "2026-12-20",
+    "candidates": [
+      {
+        "name": "cadalogue.co.uk",
+        "status": "available",
+        "price": "≈ £6–10 / yr",
+        "note": "Cheapest. Trusted in the UK. Recommended to start."
+      },
+      {
+        "name": "cadalogue.ai",
+        "status": "available",
+        "price": "≈ $70–90 / yr",
+        "note": "Usually a 2-year minimum. Signals 'AI', which fits the design-to-print plan."
+      },
+      {
+        "name": "cadalogue.io",
+        "status": "available",
+        "price": "≈ $35–60 / yr",
+        "note": "Popular with tech products."
+      },
+      {
+        "name": "cadalogue.com",
+        "status": "taken",
+        "price": "—",
+        "note": "Registered in 2021, no website on it. Could be bought from the owner later."
+      }
+    ]
+  },
+  "socials": [
+    {
+      "name": "Instagram",
+      "url": ""
+    },
+    {
+      "name": "TikTok",
+      "url": ""
+    },
+    {
+      "name": "YouTube",
+      "url": ""
+    },
+    {
+      "name": "X",
+      "url": ""
+    }
+  ],
+  "media": [
+    {
+      "type": "video",
+      "title": "Reel v1: POV: finding one STL",
+      "src": "../media/cadalogue-reel.mp4",
+      "poster": "../media/reel-poster.jpg",
+      "format": "1080×1920 · 24 s · no audio (add a trending sound in-app)",
+      "status": "Ready to post",
+      "posted": {
+        "Instagram": false,
+        "TikTok": false,
+        "YouTube Shorts": false
+      },
+      "caption": "Stop opening 8 tabs to find ONE STL 😤\n\nCADalogue searches Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab in one go, with a 3D preview of every model and filters that matter: free, no supports, print time, STL / 3MF / STEP.\n\nFree. No sign-up. Link in bio 🔗\n\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #3dprintingcommunity #stl #bambulab #prusa #functionalprints #maker #cad #3dmodel #printables #makerworld #thingiverse #3dprint"
+    },
+    {
+      "type": "image",
+      "title": "Link preview card",
+      "src": "../assets/og.png",
+      "format": "1200×630 · shown when the link is shared",
+      "status": "Live"
+    },
+    {
+      "type": "image",
+      "title": "App icon",
+      "src": "../assets/icon-512.png",
+      "format": "512×512",
+      "status": "Live"
+    },
+    {
+      "type": "image",
+      "title": "Screenshot: Home",
+      "src": "../assets/screens/home.jpg",
+      "format": "1440×900",
+      "status": "In README"
+    },
+    {
+      "type": "image",
+      "title": "Screenshot: Explore",
+      "src": "../assets/screens/explore.jpg",
+      "format": "1440×900",
+      "status": "In README"
+    },
+    {
+      "type": "image",
+      "title": "Screenshot: Model page",
+      "src": "../assets/screens/model.jpg",
+      "format": "1440×900",
+      "status": "In README"
+    }
+  ],
+  "checklist": [
+    {
+      "group": "Website",
+      "items": [
+        {
+          "t": "Catalogue site v0 live on GitHub Pages",
+          "done": true
+        },
+        {
+          "t": "Privacy & terms page",
+          "done": true
+        },
+        {
+          "t": "Contact + creator requests via GitHub",
+          "done": true
+        },
+        {
+          "t": "Auto-publish on every push",
+          "done": true
+        },
+        {
+          "t": "Replace sample entries with real listings (indexer)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "group": "Google",
+      "items": [
+        {
+          "t": "SEO titles, descriptions, sitemap, structured data",
+          "done": true
+        },
+        {
+          "t": "Link preview card (og.png)",
+          "done": true
+        },
+        {
+          "t": "Verify the site in Google Search Console",
+          "done": false
+        },
+        {
+          "t": "Submit sitemap.xml in Search Console",
+          "done": false
+        }
+      ]
+    },
+    {
+      "group": "Domain",
+      "items": [
+        {
+          "t": "Choose and buy a domain",
+          "done": false
+        },
+        {
+          "t": "Point DNS at GitHub Pages + enforce HTTPS",
+          "done": false
+        },
+        {
+          "t": "Switch the site to the domain (tools/set_site_url.py)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "group": "Analytics",
+      "items": [
+        {
+          "t": "Analytics hook + events in the site",
+          "done": true
+        },
+        {
+          "t": "Create a free Umami Cloud account",
+          "done": false
+        },
+        {
+          "t": "Paste Website ID + share link into the dashboard",
+          "done": false
+        }
+      ]
+    },
+    {
+      "group": "Social",
+      "items": [
+        {
+          "t": "Reel v1 rendered",
+          "done": true
+        },
+        {
+          "t": "Create Instagram / TikTok accounts",
+          "done": false
+        },
+        {
+          "t": "Post reel v1 with a trending sound",
+          "done": false
+        },
+        {
+          "t": "Cross-post to TikTok and YouTube Shorts",
+          "done": false
+        }
+      ]
+    },
+    {
+      "group": "Money",
+      "items": [
+        {
+          "t": "Affiliate links on paid models and shops",
+          "done": false
+        },
+        {
+          "t": "Featured listings for creators",
+          "done": false
+        },
+        {
+          "t": "Ads (once traffic is meaningful)",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "revenue": {
+    "status": "Coming soon",
+    "streams": [
+      {
+        "name": "Affiliate links",
+        "note": "Commission when visitors buy a paid model, filament or a printer through CADalogue."
+      },
+      {
+        "name": "Featured listings",
+        "note": "Creators pay to feature models in collections and search."
+      },
+      {
+        "name": "Display ads",
+        "note": "Tasteful ad slots once monthly visitors reach the thousands."
+      },
+      {
+        "name": "CADalogue Pro",
+        "note": "Saved searches, new-model alerts and the AI designer."
+      }
+    ]
+  }
+}
