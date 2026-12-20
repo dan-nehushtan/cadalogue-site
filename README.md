@@ -52,6 +52,16 @@ site/
 3. **De-duplication:** group the same model across platforms (title plus creator plus mesh hash) to fill "Available on".
 4. **Print-readiness:** analyse meshes for overhangs and bed fit, which turns the supports and size filters into exact values.
 
-## Deploy
+## Live site
 
-It is a static folder, so any static host works: drag `site/` onto Netlify Drop or Cloudflare Pages, or point Vercel at it with no build command.
+**https://dan-nehushtan.github.io/cadalogue-site/**
+
+The main CADalogue repo is private, so GitHub Pages runs from a separate **public** repo, [`dan-nehushtan/cadalogue-site`](https://github.com/dan-nehushtan/cadalogue-site), that only ever contains this `site/` folder. Edit the site here, commit, then republish from the CADalogue repo root:
+
+```
+git remote add site-public https://github.com/dan-nehushtan/cadalogue-site.git   # first time only
+git subtree split --prefix site -b site-publish
+git push site-public site-publish:main
+```
+
+GitHub Pages updates about a minute later. Don't edit the public repo directly: the next publish will overwrite it.
