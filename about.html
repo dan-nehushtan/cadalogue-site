@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · CADalogue</title>
+  <meta name="description" content="Why CADalogue exists, how it works and what is coming next.">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('cad-theme'); document.documentElement.dataset.theme = t ? JSON.parse(t) : 'dark'; } catch (e) {}</script>
+</head>
+<body data-page="about">
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs reveal"><a href="index.html">Home</a><span>/</span><span>About</span></div>
+      <h1 class="reveal">Model libraries,<br><span class="grad-text">rebuilt for 2026.</span></h1>
+      <p class="lead reveal">Great models are scattered across eight sites, each with its own search, filters and account. CADalogue is the front door to all of them.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px"><div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">The problem</span>
+      <h2>Finding a model shouldn't take eight tabs.</h2>
+      <p>You want a wall-mounted spool holder. One library has it as STL only, another has a print-ready 3MF, a third has the STEP you need to modify it, and a fourth charges £4 for something you could get free. Today, you only find out by opening every site.</p>
+      <p>The big libraries are also showing their age: slow pages, cluttered grids, no way to filter by "prints without supports" or "fits my bed".</p>
+    </div>
+    <div class="compare reveal-scale">
+      <div class="compare-row head"><div></div><div>Old libraries</div><div>CADalogue</div></div>
+      <div class="compare-row"><div>Search scope</div><div>One site</div><div>Every library</div></div>
+      <div class="compare-row"><div>Filter by supports</div><div>Rarely</div><div>Built in</div></div>
+      <div class="compare-row"><div>File format filter</div><div>Sometimes</div><div>STL · 3MF · STEP</div></div>
+      <div class="compare-row"><div>3D preview</div><div>Static photos</div><div>Spin + print sim</div></div>
+      <div class="compare-row"><div>Price comparison</div><div>No</div><div>Free vs paid, side by side</div></div>
+      <div class="compare-row"><div>Account to browse</div><div>Often</div><div>Never</div></div>
+    </div>
+  </div></section>
+  <section class="section"><div class="wrap about-grid" style="align-items:start">
+    <div class="reveal">
+      <span class="eyebrow">Roadmap</span>
+      <h2>Where this is going</h2>
+      <p>This preview runs on a sample catalogue with live search links. The next steps turn it into a real index, and then connect it to the CADalogue design-and-print app.</p>
+      <a class="btn btn-ghost" href="explore.html" style="margin-top:12px">Try the preview</a>
+    </div>
+    <div class="timeline">
+      <div class="tl-item done reveal"><span class="when">Now · v0</span><h3>The front door</h3><p>Catalogue UI, filters, 3D previews, collections, and one search across 8 libraries.</p></div>
+      <div class="tl-item reveal"><span class="when">Next · v1</span><h3>The live index</h3><p>A nightly indexer pulls metadata from each platform's public API or feed into one search index (Meilisearch), with de-duplication across sites.</p></div>
+      <div class="tl-item reveal"><span class="when">v2</span><h3>Print-readiness scores</h3><p>Analyse meshes for overhangs, wall thickness and bed fit, so "no supports" and "fits my printer" become exact filters.</p></div>
+      <div class="tl-item reveal"><span class="when">v3</span><h3>Design → print</h3><p>Can't find it? Describe it, and the CADalogue AI designer builds a parametric model and sends it to your slicer.</p></div>
+    </div>
+  </div></section>
+  <section class="section" id="creators"><div class="wrap">
+    <div class="cta-band reveal-scale">
+      <span class="eyebrow">For creators</span>
+      <h2 style="margin-top:16px">Your models. <span class="grad-text">More eyes.</span></h2>
+      <p>CADalogue never re-hosts files. Every click goes back to your page on the original platform, so your downloads, likes and sales stay yours.</p>
+      <a class="btn btn-primary" href="sources.html">See the libraries we cover</a>
+    </div>
+  </div></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shapes.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/pages/about.js"></script>
+</body>
+</html>

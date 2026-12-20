@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore models · CADalogue</title>
+  <meta name="description" content="Browse and filter printable CAD models from every major library in one place.">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('cad-theme'); document.documentElement.dataset.theme = t ? JSON.parse(t) : 'dark'; } catch (e) {}</script>
+</head>
+<body data-page="explore">
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs reveal"><a href="index.html">Home</a><span>/</span><span>Explore</span></div>
+      <h1 class="reveal" id="explore-title">Explore the <span class="grad-text">catalogue</span></h1>
+      <p class="lead reveal">Filter by what matters when you print: file format, supports, print time, licence and price. Then jump straight to the source.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="explore-layout">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="font-size:20px">Filters</h3>
+          <button class="chip" id="clear-filters">Clear all</button>
+        </div>
+        <div class="filter-group"><h4>Category</h4><div id="f-cat"></div></div>
+        <div class="filter-group"><h4>Source</h4><div id="f-src"></div></div>
+        <div class="filter-group"><h4>Price</h4><div id="f-price"></div></div>
+        <div class="filter-group"><h4>Difficulty</h4><div id="f-diff"></div></div>
+        <div class="filter-group"><h4>Printability</h4><div id="f-sup"></div></div>
+        <div class="filter-group"><h4>File format</h4><div id="f-fmt"></div></div>
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <button class="btn btn-ghost btn-sm filters-toggle" id="filters-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16l-6 8v5l-4 2v-7Z"/></svg>Filters</button>
+          <form class="search-box" id="ex-form" role="search" autocomplete="off">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="ex-q" type="search" placeholder="Search models, tags, creators…" aria-label="Search models">
+          </form>
+          <label class="select"><span class="sr-only">Sort</span>
+            <select id="ex-sort">
+              <option value="trend">Trending</option>
+              <option value="new">Newest</option>
+              <option value="downloads">Most downloaded</option>
+              <option value="likes">Most liked</option>
+              <option value="rating">Top rated</option>
+              <option value="quick">Quickest print</option>
+            </select>
+          </label>
+          <div class="seg" role="group" aria-label="View">
+            <button id="view-grid" class="on" aria-label="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+            <button id="view-list" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+          </div>
+        </div>
+        <div class="active-filters" id="active-filters"></div>
+        <div class="everywhere" id="everywhere" hidden></div>
+        <div class="result-count" id="result-count"></div>
+        <div class="grid" id="results"></div>
+        <div class="center" style="margin-top:32px"><button class="btn btn-ghost" id="more" hidden>Show more</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shapes.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/pages/explore.js"></script>
+</body>
+</html>

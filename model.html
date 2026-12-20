@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model · CADalogue</title>
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('cad-theme'); document.documentElement.dataset.theme = t ? JSON.parse(t) : 'dark'; } catch (e) {}</script>
+</head>
+<body data-page="model">
+<main id="main">
+  <div class="wrap">
+    <div class="crumbs reveal" style="padding-top:28px" id="crumbs"></div>
+    <div class="model-layout">
+      <div>
+        <div class="viewer reveal-scale" id="viewer">
+          <div class="viewer-hint" id="viewer-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L3.8 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg>Drag to rotate · scroll to zoom</div>
+          <div class="sim-overlay" id="sim-overlay">● PRINTING… <span id="sim-pct">0%</span></div>
+          <div class="viewer-toolbar">
+            <div class="vt-group" id="vt-modes">
+              <button class="vt-btn" id="vt-sim" title="Simulate the print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4.5v15l12-7.5Z"/></svg>Print it</button>
+              <button class="vt-btn on" id="vt-layers" title="Show layer lines">Layers</button>
+              <button class="vt-btn" id="vt-wire" title="Wireframe">Wire</button>
+              <button class="vt-btn on" id="vt-plate" title="Build plate">Plate</button>
+              <button class="vt-btn on" id="vt-auto" title="Auto-rotate">Spin</button>
+              <button class="vt-btn" id="vt-reset" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+            </div>
+            <div class="vt-group swatches" id="swatches" aria-label="Filament colour"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-info" id="info"></div>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="on" data-tab="print" role="tab">Print settings</button>
+      <button data-tab="details" role="tab">Details &amp; licence</button>
+      <button data-tab="sources" role="tab">Find similar</button>
+      <span class="ink"></span>
+    </div>
+    <div class="tab-panel on" id="tab-print"></div>
+    <div class="tab-panel" id="tab-details"></div>
+    <div class="tab-panel" id="tab-sources"></div>
+
+    <section class="section" style="padding:80px 0 0">
+      <div class="section-head">
+        <div><span class="eyebrow reveal">More like this</span><h2 class="reveal" id="related-title">Related models</h2></div>
+      </div>
+      <div class="rail" id="related"></div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shapes.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/pages/model.js"></script>
+</body>
+</html>

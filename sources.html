@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources · CADalogue</title>
+  <meta name="description" content="The libraries CADalogue searches: Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab.">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('cad-theme'); document.documentElement.dataset.theme = t ? JSON.parse(t) : 'dark'; } catch (e) {}</script>
+</head>
+<body data-page="sources">
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs reveal"><a href="index.html">Home</a><span>/</span><span>Sources</span></div>
+      <h1 class="reveal">One search box.<br><span class="grad-text">Eight libraries.</span></h1>
+      <p class="lead reveal">CADalogue doesn't host files. It points you to the best copy, wherever it lives. Type once and open results on every library.</p>
+      <div class="hero-search reveal" style="margin-top:30px">
+        <form class="search-box" id="src-form" role="search" autocomplete="off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="src-q" type="search" placeholder="e.g. gridfinity, nema 17 bracket, dragon" aria-label="Search every library">
+          <button class="btn btn-primary" type="submit">Go</button>
+        </form>
+      </div>
+      <div class="everywhere" id="src-results" style="margin-top:20px" hidden></div>
+    </div>
+  </section>
+  <section class="wrap"><div class="src-grid" id="src-grid"></div></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shapes.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/pages/sources.js"></script>
+</body>
+</html>

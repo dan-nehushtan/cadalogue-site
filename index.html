@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADalogue · Every CAD model, one search</title>
+  <meta name="description" content="CADalogue is one fast, beautiful catalogue for every printable CAD model: Printables, MakerWorld, Thingiverse, GrabCAD and more in one search.">
+  <meta name="theme-color" content="#07080d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('cad-theme'); document.documentElement.dataset.theme = t ? JSON.parse(t) : 'dark'; } catch (e) {}</script>
+</head>
+<body data-page="home">
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow reveal">8 libraries · 1 search</span>
+        <h1 style="margin-top:22px">
+          <span class="split-line"><span style="--d:.05s">Every CAD model.</span></span>
+          <span class="split-line"><span class="grad-text" style="--d:.18s">One search.</span></span>
+        </h1>
+        <p class="lead reveal" style="--d:.3s">CADalogue brings Printables, MakerWorld, Thingiverse, GrabCAD and more into one fast catalogue. Find the right model, compare where to get it, and print it.</p>
+        <div class="hero-search reveal" style="--d:.4s">
+          <form class="search-box" id="hero-form" role="search" autocomplete="off">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="hero-q" type="search" aria-label="Search all CAD models" placeholder="Search…">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div class="suggest" id="hero-suggest"></div>
+          <div class="hero-hints"><span>Try:</span>
+            <a class="chip" href="explore.html?q=gears">gears</a>
+            <a class="chip" href="explore.html?q=planter">planter</a>
+            <a class="chip" href="explore.html?q=print+in+place">print in place</a>
+            <a class="chip" href="explore.html?q=calibration">calibration</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stage reveal-scale" id="hero-stage" style="--d:.2s">
+        <div class="float-card f1"><strong>8</strong><span>libraries, one search box</span></div>
+        <div class="float-card f2"><strong>STL · 3MF · STEP</strong><span>filter by file format</span></div>
+        <div class="float-card f3"><strong>0 accounts</strong><span>needed to browse</span></div>
+        <div class="hero-caption" id="hero-caption"><span class="live"></span><span class="muted">Now printing</span> <b id="hero-model">…</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Sources">
+    <div class="marquee-label">Searching across</div>
+    <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+  </section>
+
+  <section class="section" style="padding-bottom:40px">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><strong data-count="8">0</strong><span>Libraries searched at once</span></div>
+        <div class="stat"><strong data-count="10">0</strong><span>Categories to browse</span></div>
+        <div class="stat"><strong id="stat-models" data-count="60">0</strong><span>Models in this preview</span></div>
+        <div class="stat"><strong data-count="1">0</strong><span>Tab instead of eight</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow reveal">Browse by category</span><h2 class="reveal">What are you making?</h2></div>
+        <a class="link-arrow reveal" href="explore.html">All categories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow reveal">Trending now</span><h2 class="reveal">Hot on the print bed</h2></div>
+        <div class="rail-nav reveal">
+          <button class="icon-btn" id="rail-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+          <button class="icon-btn" id="rail-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="trending"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow reveal">How it works</span><h2 class="reveal">Search once. Print sooner.</h2></div>
+        <p class="reveal">The model you want is out there, but it might be on any of eight sites. CADalogue does the tab-hopping for you.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Search everything</h3><p>One query runs across the catalogue and opens matching results on every major library.</p>
+          <div class="viz viz-search"><i></i><i></i><i></i><i></i></div></div>
+        <div class="step reveal" style="--d:.1s"><h3>Compare sources</h3><p>See where each model lives, its licence, its file formats and whether it's free, side by side.</p>
+          <div class="viz viz-merge" id="viz-merge"></div></div>
+        <div class="step reveal" style="--d:.2s"><h3>Print with confidence</h3><p>Print time, filament, supports and difficulty up front, plus a 3D preview you can spin.</p>
+          <div class="viz viz-print"><div class="layers" id="viz-layers"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow reveal">Curated collections</span><h2 class="reveal">Start with a shortlist</h2></div>
+        <a class="link-arrow reveal" href="collections.html">All collections <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="coll-grid" id="coll-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow reveal">Fresh uploads</span><h2 class="reveal">New this month</h2></div>
+        <a class="link-arrow reveal" href="explore.html?sort=new">See newest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="grid" id="fresh"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band reveal-scale">
+        <span class="eyebrow">Stop tab-hopping</span>
+        <h2 style="margin-top:16px">Eight sites. <span class="grad-text">One catalogue.</span></h2>
+        <p>Press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere to search every library at once.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-primary" href="explore.html">Explore the catalogue</a>
+          <a class="btn btn-ghost" href="about.html">Why CADalogue?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shapes.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/pages/home.js"></script>
+</body>
+</html>
