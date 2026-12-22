@@ -8,7 +8,7 @@
   /* ---------- site config ---------- */
   const CONFIG = {
     // Web3Forms access key (free, from web3forms.com). Messages go to the CADalogue inbox; the address never appears on the site.
-    formKey: '',
+    formKey: '8480f51b-a343-4d0b-bc2c-36c628db44cf',
     instagram: 'https://www.instagram.com/cadalogue3d/',
     tiktok: 'https://www.tiktok.com/@cadalogue',
     // Cookieless analytics (Umami Cloud). Paste the Website ID from cloud.umami.is to switch it on.
