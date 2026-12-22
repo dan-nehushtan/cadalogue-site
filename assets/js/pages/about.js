@@ -17,10 +17,10 @@
     if (!U.CONFIG.formKey) { say('The form is being set up. Please message us on Instagram for now.', 'err'); return; }
     btn.disabled = true; say('Sending…');
     try {
-      const r = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: U.CONFIG.formKey, subject: 'CADalogue: ' + f.get('topic'), from_name: 'CADalogue website', name, email, topic: f.get('topic'), message, botcheck: '' })
-      });
+      // Plain form post (no custom headers) so the browser sends it without a CORS preflight.
+      const body = new FormData();
+      Object.entries({ access_key: U.CONFIG.formKey, subject: 'CADalogue: ' + f.get('topic'), from_name: 'CADalogue website', name, email, topic: f.get('topic'), message }).forEach(([k, v]) => body.append(k, v));
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.success) throw new Error(d.message || r.status);
       form.reset(); say('Thanks! Message sent. We’ll get back to you soon.', 'ok');
