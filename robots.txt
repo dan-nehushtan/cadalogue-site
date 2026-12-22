@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dan-nehushtan.github.io/cadalogue-site/sitemap.xml
+Sitemap: https://cadalogue.cadalogue.workers.dev/sitemap.xml

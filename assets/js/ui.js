@@ -7,11 +7,9 @@
 
   /* ---------- site config ---------- */
   const CONFIG = {
-    repo: 'https://github.com/dan-nehushtan/cadalogue-site',
-    repoApi: 'https://api.github.com/repos/dan-nehushtan/cadalogue-site',
-    discussions: 'https://github.com/dan-nehushtan/cadalogue-site/discussions',
-    newIssue: 'https://github.com/dan-nehushtan/cadalogue-site/issues/new/choose',
-    instagram: 'https://www.instagram.com/cadalogue/',
+    // Web3Forms access key (free, from web3forms.com). Messages go to the CADalogue inbox; the address never appears on the site.
+    formKey: '',
+    instagram: 'https://www.instagram.com/cadalogue3d/',
     tiktok: 'https://www.tiktok.com/@cadalogue',
     // Cookieless analytics (Umami Cloud). Paste the Website ID from cloud.umami.is to switch it on.
     umamiWebsiteId: '',
@@ -249,7 +247,6 @@
         <nav class="nav" id="nav">${PAGES.slice(1).map(p => `<a href="${p.href}" class="${p.id === active ? 'active' : ''}">${p.label}</a>`).join('')}</nav>
         <div class="header-actions">
           <button class="kbd-search" id="open-palette" aria-label="Search">${ICONS.search}<span>Search 8 libraries…</span><kbd>Ctrl K</kbd></button>
-          <a class="gh-star" href="${CONFIG.repo}" target="_blank" rel="noopener" aria-label="Star CADalogue on GitHub">${ICONS.star}<span>Star</span><b id="gh-stars" hidden></b></a>
           <button class="icon-btn" id="theme-btn" aria-label="Toggle theme"></button>
           <button class="icon-btn" id="saved-btn" aria-label="Saved models">${ICONS.heart}<span class="badge" id="saved-badge">0</span></button>
           <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">${ICONS.menu}</button>
@@ -260,10 +257,10 @@
         <div class="footer-grid">
           <div><a class="logo" href="index.html"><span class="logo-mark">${LOGO}</span><span>CAD<b>alogue</b></span></a>
             <p style="max-width:320px;margin-top:14px">Every printable CAD model on the internet, in one fast, beautiful catalogue. Made for people who print.</p>
-            <div class="social-row"><a href="${CONFIG.instagram}" target="_blank" rel="noopener" aria-label="CADalogue on Instagram" data-social="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="${CONFIG.tiktok}" target="_blank" rel="noopener" aria-label="CADalogue on TikTok" data-social="tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="${CONFIG.repo}" target="_blank" rel="noopener" aria-label="CADalogue on GitHub" data-social="github"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a></div></div>
+            <div class="social-row"><a href="${CONFIG.instagram}" target="_blank" rel="noopener" aria-label="CADalogue on Instagram" data-social="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="${CONFIG.tiktok}" target="_blank" rel="noopener" aria-label="CADalogue on TikTok" data-social="tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="about.html#contact" aria-label="Contact CADalogue" data-social="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a></div></div>
           <div><h4>Browse</h4><a href="explore.html">All models</a><a href="explore.html?sort=new">Newest</a><a href="explore.html?price=free">Free only</a><a href="collections.html">Collections</a></div>
           <div><h4>Categories</h4>${C.CATEGORIES.slice(0, 5).map(c => `<a href="explore.html?cat=${c.id}">${c.name}</a>`).join('')}</div>
-          <div><h4>CADalogue</h4><a href="sources.html">Sources</a><a href="about.html">About &amp; roadmap</a><a href="about.html#contact">Contact</a><a href="about.html#creators">For creators</a><a href="privacy.html">Privacy</a><a href="${CONFIG.repo}" target="_blank" rel="noopener">★ Star on GitHub</a></div>
+          <div><h4>CADalogue</h4><a href="sources.html">Sources</a><a href="about.html">About &amp; roadmap</a><a href="about.html#contact">Contact</a><a href="about.html#creators">For creators</a><a href="privacy.html">Privacy</a></div>
         </div>
         <div class="footer-bottom"><span>© ${new Date().getFullYear()} CADalogue. Models belong to their creators and stay on their original platforms.</span>
           <span class="demo-note">Preview build: sample catalogue, live source links</span></div>
@@ -291,7 +288,6 @@
     qs('#open-palette').addEventListener('click', () => openPalette());
     updateBadge(false);
     renderDrawer();
-    loadStars();
 
     // header + progress
     const header = qs('.site-header'), bar = qs('.scroll-progress');
@@ -324,16 +320,6 @@
     });
     addEventListener('pageshow', () => document.body.classList.remove('leaving'));
     requestAnimationFrame(() => requestAnimationFrame(() => { document.body.classList.add('ready'); reveal(); }));
-  }
-
-  function loadStars() {
-    const el = qs('#gh-stars'); if (!el || !window.fetch) return;
-    const cached = store.get('cad-stars', null);
-    const show = n => { if (n > 0) { el.textContent = fmt(n); el.hidden = false; } };
-    if (cached && Date.now() - cached.t < 3600e3) return show(cached.n);
-    fetch(CONFIG.repoApi).then(r => r.ok ? r.json() : null).then(d => {
-      if (d && typeof d.stargazers_count === 'number') { store.set('cad-stars', { n: d.stargazers_count, t: Date.now() }); show(d.stargazers_count); }
-    }).catch(() => {});
   }
 
   /* ---------- drawer ---------- */

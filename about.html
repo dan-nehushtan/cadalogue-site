@@ -6,17 +6,17 @@
   <title>About CADalogue · The 3D printing model search engine</title>
   <meta name="theme-color" content="#07080d">
   <meta name="description" content="Why CADalogue exists, how it works, the roadmap, and how to contact us or get your models listed.">
-  <link rel="canonical" href="https://dan-nehushtan.github.io/cadalogue-site/about.html">
+  <link rel="canonical" href="https://cadalogue.cadalogue.workers.dev/about.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CADalogue">
   <meta property="og:title" content="About CADalogue · The 3D printing model search engine">
   <meta property="og:description" content="Why CADalogue exists, how it works, the roadmap, and how to contact us or get your models listed.">
-  <meta property="og:url" content="https://dan-nehushtan.github.io/cadalogue-site/about.html">
-  <meta property="og:image" content="https://dan-nehushtan.github.io/cadalogue-site/assets/og.png">
+  <meta property="og:url" content="https://cadalogue.cadalogue.workers.dev/about.html">
+  <meta property="og:image" content="https://cadalogue.cadalogue.workers.dev/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://dan-nehushtan.github.io/cadalogue-site/assets/og.png">
+  <meta name="twitter:image" content="https://cadalogue.cadalogue.workers.dev/assets/og.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-512.png">
   <link rel="manifest" href="site.webmanifest">
@@ -70,11 +70,25 @@
   </div></section>
   <section class="section" id="contact"><div class="wrap">
     <div class="section-head"><div><span class="eyebrow reveal">Contact</span><h2 class="reveal">Say hello</h2></div>
-      <p class="reveal">CADalogue is built in the open. The fastest way to reach us, suggest a library or report a bug is on GitHub.</p></div>
-    <div class="contact-grid">
-      <a class="contact-card reveal" href="https://github.com/dan-nehushtan/cadalogue-site/discussions" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><h3>Ideas &amp; feedback</h3><p>Tell us what you'd like CADalogue to do next, or which library we're missing.</p><span class="link-arrow">Start a discussion →</span></a>
-      <a class="contact-card reveal" style="--d:.08s" href="https://github.com/dan-nehushtan/cadalogue-site/issues/new/choose" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></span><h3>Creators</h3><p>Get your models listed, fix a listing, or ask for one to be removed.</p><span class="link-arrow">Open a request →</span></a>
-      <a class="contact-card reveal" style="--d:.16s" href="https://github.com/dan-nehushtan/cadalogue-site" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></span><h3>Star the project</h3><p>Like what you see? A star on GitHub helps more makers find CADalogue.</p><span class="link-arrow">Star on GitHub →</span></a>
+      <p class="reveal">Ideas, a library we're missing, a listing to add or remove, or just to say hi. We read everything and usually reply within a couple of days.</p></div>
+    <div class="contact-wrap">
+      <form class="contact-form reveal" id="contact-form" novalidate>
+        <h3>Send us a message</h3>
+        <div class="cf-row">
+          <label class="cf-field"><span>Name</span><input name="name" autocomplete="name" maxlength="80" required></label>
+          <label class="cf-field"><span>Your email</span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+        </div>
+        <label class="cf-field"><span>About</span><select name="topic">
+          <option>Feedback or an idea</option><option>Creator: get my models listed</option><option>Creator: fix or remove a listing</option><option>A library you're missing</option><option>Something else</option>
+        </select></label>
+        <label class="cf-field"><span>Message</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+        <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cf-foot"><button class="btn btn-primary" type="submit" id="cf-send">Send message</button><span class="cf-status" id="cf-status" role="status"></span></div>
+      </form>
+      <div class="contact-side">
+      <a class="contact-card reveal" style="--d:.08s" href="https://www.instagram.com/cadalogue3d/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span><h3>Instagram</h3><p>New finds, prints and what we're building. DMs open.</p><span class="link-arrow">@cadalogue3d →</span></a>
+      <a class="contact-card reveal" style="--d:.16s" href="https://www.tiktok.com/@cadalogue" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></span><h3>TikTok</h3><p>Short videos: models worth printing and CADalogue tips.</p><span class="link-arrow">@cadalogue →</span></a>
+      </div>
     </div>
   </div></section>
   <section class="section" id="creators"><div class="wrap">
