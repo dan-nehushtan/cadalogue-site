@@ -58,6 +58,8 @@ If CADalogue saved you a few tabs, **[star this repo](https://github.com/dan-neh
 
 - [x] **v0: the front door.** Catalogue UI, filters, 3D previews, collections, cross-library search
 - [ ] **v1: the live index.** Real listings pulled from each platform, de-duplicated across sites
+- [ ] **Creators: upload once.** One upload, found by everyone searching every library
+- [ ] **Connect Claude.** Send Claude-made parts to CADalogue, or start from a similar parametric model and tweak it instead of designing from scratch
 - [ ] **v2: print-readiness scores.** Overhang, wall-thickness and bed-fit checks as exact filters
 - [ ] **v3: design → print.** Can't find it? Describe it, and CADalogue designs it for you
 

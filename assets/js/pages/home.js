@@ -13,7 +13,7 @@
   U.qs('#cat-grid').innerHTML = C.CATEGORIES.map((c, i) => {
     const n = C.MODELS.filter(m => m.cat === c.id).length;
     return `<a class="cat-tile reveal" href="explore.html?cat=${c.id}" style="--h:${c.hue};--d:${i * 0.04}s">
-      <span class="ic">${U.ICONS[c.icon]}</span><div><h3>${U.esc(c.name)}</h3><span>${n} models</span></div></a>`;
+      <span class="ic">${U.ICONS[c.icon]}</span><div><h3>${U.esc(c.name)}</h3><span>${n} picks + live results</span></div></a>`;
   }).join('');
 
   // trending rail

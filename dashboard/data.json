@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "site": {
     "url": "https://dan-nehushtan.github.io/cadalogue-site/",
     "repo": "dan-nehushtan/cadalogue-site",
@@ -43,11 +43,11 @@
   "socials": [
     {
       "name": "Instagram",
-      "url": ""
+      "url": "https://www.instagram.com/cadalogue/"
     },
     {
       "name": "TikTok",
-      "url": ""
+      "url": "https://www.tiktok.com/@cadalogue"
     },
     {
       "name": "YouTube",
@@ -71,7 +71,7 @@
         "TikTok": false,
         "YouTube Shorts": false
       },
-      "caption": "Stop opening 8 tabs to find ONE STL 😤\n\nCADalogue searches Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab in one go, with a 3D preview of every model and filters that matter: free, no supports, print time, STL / 3MF / STEP.\n\nFree. No sign-up. Link in bio 🔗\n\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #3dprintingcommunity #stl #bambulab #prusa #functionalprints #maker #cad #3dmodel #printables #makerworld #thingiverse #3dprint"
+      "caption": "Stop opening 8 tabs to find ONE STL 😤\n\nCADalogue searches Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab in one go, with a 3D preview of every model and filters that matter: free, no supports, print time, STL / 3MF / STEP.\n\nComing soon 👀\n🧑‍🎨 Creators: upload once, get found on every library\n🤖 Connect your Claude: send parts in, or tweak an existing design instead of starting from scratch\n\nFree. No sign-up. Link in bio 🔗\n\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #3dprintingcommunity #stl #bambulab #prusa #functionalprints #maker #cad #3dmodel #printables #makerworld #thingiverse #3dprint #claudeai"
     },
     {
       "type": "image",
@@ -128,6 +128,14 @@
         {
           "t": "Auto-publish on every push",
           "done": true
+        },
+        {
+          "t": "Live real results: Sketchfab (open API, no key)",
+          "done": true
+        },
+        {
+          "t": "Free API keys: Thingiverse, MyMiniFactory, Cults3D",
+          "done": false
         },
         {
           "t": "Replace sample entries with real listings (indexer)",

@@ -11,6 +11,8 @@
     repoApi: 'https://api.github.com/repos/dan-nehushtan/cadalogue-site',
     discussions: 'https://github.com/dan-nehushtan/cadalogue-site/discussions',
     newIssue: 'https://github.com/dan-nehushtan/cadalogue-site/issues/new/choose',
+    instagram: 'https://www.instagram.com/cadalogue/',
+    tiktok: 'https://www.tiktok.com/@cadalogue',
     // Cookieless analytics (Umami Cloud). Paste the Website ID from cloud.umami.is to switch it on.
     umamiWebsiteId: '',
     umamiSrc: 'https://cloud.umami.is/script.js'
@@ -257,7 +259,8 @@
       <footer class="site-footer"><div class="wrap">
         <div class="footer-grid">
           <div><a class="logo" href="index.html"><span class="logo-mark">${LOGO}</span><span>CAD<b>alogue</b></span></a>
-            <p style="max-width:320px;margin-top:14px">Every printable CAD model on the internet, in one fast, beautiful catalogue. Made for people who print.</p></div>
+            <p style="max-width:320px;margin-top:14px">Every printable CAD model on the internet, in one fast, beautiful catalogue. Made for people who print.</p>
+            <div class="social-row"><a href="${CONFIG.instagram}" target="_blank" rel="noopener" aria-label="CADalogue on Instagram" data-social="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="${CONFIG.tiktok}" target="_blank" rel="noopener" aria-label="CADalogue on TikTok" data-social="tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="${CONFIG.repo}" target="_blank" rel="noopener" aria-label="CADalogue on GitHub" data-social="github"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a></div></div>
           <div><h4>Browse</h4><a href="explore.html">All models</a><a href="explore.html?sort=new">Newest</a><a href="explore.html?price=free">Free only</a><a href="collections.html">Collections</a></div>
           <div><h4>Categories</h4>${C.CATEGORIES.slice(0, 5).map(c => `<a href="explore.html?cat=${c.id}">${c.name}</a>`).join('')}</div>
           <div><h4>CADalogue</h4><a href="sources.html">Sources</a><a href="about.html">About &amp; roadmap</a><a href="about.html#contact">Contact</a><a href="about.html#creators">For creators</a><a href="privacy.html">Privacy</a><a href="${CONFIG.repo}" target="_blank" rel="noopener">★ Star on GitHub</a></div>
