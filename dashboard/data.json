@@ -8,7 +8,7 @@
   "analytics": {
     "provider": "Umami Cloud",
     "websiteId": "59e14e26-829e-46c8-9ca5-0bad2254e75f",
-    "shareUrl": ""
+    "shareUrl": "https://cloud.umami.is/share/Y22Uf6T8cSbXtHHv"
   },
   "domain": {
     "chosen": "",
@@ -198,7 +198,7 @@
         },
         {
           "t": "Add Umami share link to the dashboard",
-          "done": false
+          "done": true
         }
       ]
     },
