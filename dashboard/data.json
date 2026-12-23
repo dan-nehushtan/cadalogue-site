@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "site": {
     "url": "https://cadalogue.cadalogue.workers.dev/",
     "repo": "dan-nehushtan/cadalogue-site",
@@ -7,7 +7,7 @@
   },
   "analytics": {
     "provider": "Umami Cloud",
-    "websiteId": "",
+    "websiteId": "59e14e26-829e-46c8-9ca5-0bad2254e75f",
     "shareUrl": ""
   },
   "domain": {
@@ -190,10 +190,14 @@
         },
         {
           "t": "Create a free Umami Cloud account",
-          "done": false
+          "done": true
         },
         {
-          "t": "Paste Website ID + share link into the dashboard",
+          "t": "Website ID in the site (tracking live)",
+          "done": true
+        },
+        {
+          "t": "Add Umami share link to the dashboard",
           "done": false
         }
       ]

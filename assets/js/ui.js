@@ -12,7 +12,7 @@
     instagram: 'https://www.instagram.com/cadalogue3d/',
     tiktok: 'https://www.tiktok.com/@cadalogue',
     // Cookieless analytics (Umami Cloud). Paste the Website ID from cloud.umami.is to switch it on.
-    umamiWebsiteId: '',
+    umamiWebsiteId: '59e14e26-829e-46c8-9ca5-0bad2254e75f',
     umamiSrc: 'https://cloud.umami.is/script.js'
   };
   if (CONFIG.umamiWebsiteId && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') {

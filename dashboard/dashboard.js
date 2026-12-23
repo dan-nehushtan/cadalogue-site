@@ -120,6 +120,17 @@
     if (a.shareUrl) {
       $('#traffic-body').innerHTML = `<iframe class="traffic-frame" src="${esc(a.shareUrl)}" title="Website analytics" loading="lazy"></iframe>`;
       kpi('visitors', { label: 'Visitors (7 days)', value: 'View', sub: 'Live in the Traffic section', href: '#traffic' });
+    } else if (a.websiteId) {
+      $('#traffic-body').innerHTML = `<div class="panel"><div class="panel-head"><h2>Analytics connected</h2><span class="soon" style="color:#22c55e">● Collecting</span></div>
+        <p class="muted" style="margin:0">The site is sending visits and events (searches, clicks to libraries, saves, print previews, contact messages) to ${esc(a.provider)}. Your own dashboard visits aren't counted. One step left to show the numbers here:</p>
+        <div class="setup">
+          <div class="step-c"><b>✓</b>Umami account created.</div>
+          <div class="step-c"><b>✓</b>Website ID added to the site.</div>
+          <div class="step-c"><b>3</b>In <a href="https://cloud.umami.is" target="_blank" rel="noopener">Umami</a>: Websites → CADalogue → Edit → <em>Share URL</em> → turn on, copy the link.</div>
+          <div class="step-c"><b>4</b>Paste it into Claude Code. Live charts appear here after the next push.</div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="https://cloud.umami.is" target="_blank" rel="noopener" style="margin-top:14px">Open Umami ↗</a></div>`;
+      kpi('visitors', { label: 'Visitors', value: 'Open Umami ↗', sub: 'Collecting · add share link to show here', href: 'https://cloud.umami.is', cta: true });
     } else {
       $('#traffic-body').innerHTML = `<div class="panel"><div class="panel-head"><h2>Connect analytics (5 minutes, free)</h2><span class="soon">Not connected</span></div>
         <p class="muted" style="margin:0">The site already sends page views and events (searches, clicks to libraries, saves, print previews). It just needs an analytics account to send them to. ${esc(a.provider)} is free up to 100k events a month, uses no cookies (so no cookie banner), and shows how many people are on the site right now.</p>
