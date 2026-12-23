@@ -157,6 +157,8 @@
         <div class="m-actions">${m.caption ? `<button class="btn btn-ghost btn-sm" data-copy="${esc(m.caption)}">Copy caption</button>` : ''}<a class="btn btn-ghost btn-sm" href="${esc(m.src)}" download="${esc(file)}">Download</a></div>
       </div></article>`;
     }).join('');
+    $('#cap-grid').innerHTML = (d.captions || []).map(c => `<div class="panel cap-card"><div class="cap-head"><span class="cap-post">${esc(c.post)}</span><span class="badge-s">${esc(c.platform)}</span></div>
+      <div class="caption-box cap-text">${esc(c.text)}</div><button class="btn btn-ghost btn-sm" data-copy="${esc(c.text)}">Copy</button></div>`).join('');
     document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(b.dataset.copy); toast('Caption copied'); } catch (e) { toast('Copy failed. Select the text instead.'); }
     }));

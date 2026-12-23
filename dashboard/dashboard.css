@@ -152,3 +152,11 @@ a.kpi-tile:hover { transform: translateY(-3px); border-color: var(--line-2); }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) { .domain-grid, .rev-grid, .setup { grid-template-columns: 1fr; } }
+
+.sub-title { font-size: 17px; margin: 28px 0 14px; }
+.cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.cap-card { display: flex; flex-direction: column; gap: 10px; }
+.cap-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.cap-post { font-size: 13px; font-weight: 600; }
+.cap-card .cap-text { max-height: 220px; flex: 1; }
+.cap-card .btn { align-self: flex-start; }

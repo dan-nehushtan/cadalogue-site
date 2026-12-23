@@ -71,7 +71,7 @@
         "TikTok": false,
         "YouTube Shorts": false
       },
-      "caption": "Stop opening 8 tabs to find ONE STL 😤\n\nCADalogue searches Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab in one go, with a 3D preview of every model and filters that matter: free, no supports, print time, STL / 3MF / STEP.\n\nComing soon 👀\n🧑‍🎨 Creators: upload once, get found on every library\n🤖 Connect your Claude: send parts in, or tweak an existing design instead of starting from scratch\n\nFree. No sign-up. Link in bio 🔗\n\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #3dprintingcommunity #stl #bambulab #prusa #functionalprints #maker #cad #3dmodel #printables #makerworld #thingiverse #3dprint #claudeai"
+      "caption": "Stop opening 8 tabs to find ONE STL 😤\n\nType once, search them all: Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab, from one page. 3D previews and filters that actually matter: free, no supports, print time, STL / 3MF / STEP.\n\n👀 Coming soon\n🧑‍🎨 Creators: upload once, get found everywhere\n🤖 Can't find it? Describe it and AI designs it\n\nFree. No sign-up. Link in bio 🔗\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #stl #bambulab #cadalogue"
     },
     {
       "type": "image",
@@ -261,5 +261,52 @@
         "note": "Saved searches, new-model alerts and the AI designer."
       }
     ]
-  }
+  },
+  "captions": [
+    {
+      "post": "1 · Launch reel (ready: cadalogue-reel.mp4)",
+      "platform": "Instagram",
+      "text": "Stop opening 8 tabs to find ONE STL 😤\n\nType once, search them all: Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab, from one page. 3D previews and filters that actually matter: free, no supports, print time, STL / 3MF / STEP.\n\n👀 Coming soon\n🧑‍🎨 Creators: upload once, get found everywhere\n🤖 Can't find it? Describe it and AI designs it\n\nFree. No sign-up. Link in bio 🔗\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #stl #bambulab #cadalogue"
+    },
+    {
+      "post": "1 · Launch reel (ready: cadalogue-reel.mp4)",
+      "platform": "TikTok",
+      "text": "POV: you just wanted ONE STL file 😩 8 sites, 8 searches… or just one. CADalogue searches every 3D model library from one page (Printables, MakerWorld, Thingiverse + more). Free, link in bio 🔗 AI design coming soon 👀\n\n#3dprinting #3dprinter #stl #bambulab #3dprintingideas #maker #cad #cadalogue"
+    },
+    {
+      "post": "2 · Creators (film next)",
+      "platform": "Instagram",
+      "text": "Uploading the same model to 8 different sites? 🫠\n\nNew photos, new description, new tags… every single time.\n\nWe're building CADalogue so creators upload ONCE and get found by everyone searching every library.\n\nComing soon. Comment \"early\" to get on the list 👇\n\n#3dprintingcreator #3ddesign #stl #3dmodeling #cadalogue"
+    },
+    {
+      "post": "2 · Creators (film next)",
+      "platform": "TikTok",
+      "text": "Designers: how many sites do you upload the same model to? 🫠 CADalogue = upload once, found everywhere. Coming soon, comment \"early\" 👇\n\n#3ddesign #3dprintingcreator #stl #3dmodeling #fusion360 #3dprinting #cadalogue"
+    },
+    {
+      "post": "3 · Find it or make it (film later)",
+      "platform": "Instagram",
+      "text": "Searched every site and STILL can't find the part? 🤔\n\nSoon on CADalogue:\n🔎 Find it, if it exists anywhere\n🤖 Make it, if it doesn't: describe it and AI designs it\n🖨️ Print it\n\nFollow so you don't miss it 👀\n\n#3dprinting #functionalprints #ai #claudeai #cadalogue"
+    },
+    {
+      "post": "3 · Find it or make it (film later)",
+      "platform": "TikTok",
+      "text": "When the part you need doesn't exist on ANY site 😤 Soon: describe it, AI designs it, you print it. Follow for the launch 👀\n\n#3dprinting #functionalprints #ai #claudeai #3dprinter #engineering #cadalogue"
+    },
+    {
+      "post": "Profile bios",
+      "platform": "Instagram (150 max)",
+      "text": "Every 3D-printable model, one search 🔎\nPrintables · MakerWorld · Thingiverse + more\nAI design coming soon 🤖 Free ↓"
+    },
+    {
+      "post": "Profile bios",
+      "platform": "TikTok (80 max)",
+      "text": "One search for every 3D model library 🔎 Free ↓"
+    },
+    {
+      "post": "Hashtag bank (rotate 3–8 per post)",
+      "platform": "All",
+      "text": "Core: #3dprinting #3dprinter #3dprint #3dprinted #stl #3dmodel #cad #cadalogue\nPrinters: #bambulab #bambulabx1c #bambulaba1 #bambulabp1s #prusa #prusamk4 #creality #ender3 #elegoo #anycubic #voron #klipper\nCommunity: #3dprintingcommunity #makersgonnamake #maker #functionalprints #3dprintingideas #printables #makerworld #thingiverse #cults3d\nDesign: #3ddesign #3dmodeling #fusion360 #onshape #solidworks #productdesign #engineering #3dprintingcreator\nNiches: #cosplay #tabletop #miniatures #dnd #warhammer #gridfinity #homeorganization #desksetup\nAI: #claudeai #aitools #aidesign"
+    }
+  ]
 }
