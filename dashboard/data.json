@@ -134,7 +134,15 @@
           "done": true
         },
         {
-          "t": "Free API keys: Thingiverse, MyMiniFactory, Cults3D",
+          "t": "API keys added in Cloudflare: Thingiverse, MyMiniFactory, Cults3D",
+          "done": false
+        },
+        {
+          "t": "Live results from 4 libraries in one search (free, via Cloudflare)",
+          "done": false
+        },
+        {
+          "t": "Real model pages Google can index (nightly import, free)",
           "done": false
         },
         {
@@ -219,6 +227,18 @@
         },
         {
           "t": "Cross-post to TikTok and YouTube Shorts",
+          "done": false
+        },
+        {
+          "t": "Schedule posts: Meta Business Suite (Instagram) + TikTok Studio, both free",
+          "done": false
+        },
+        {
+          "t": "Weekly batch: 5–7 auto-rendered reels + captions, scheduled in one sitting",
+          "done": false
+        },
+        {
+          "t": "15 min a day: reply to comments, engage in maker communities (by hand)",
           "done": false
         }
       ]
