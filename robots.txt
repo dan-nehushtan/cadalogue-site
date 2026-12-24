@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://cadalogue.cadalogue.workers.dev/sitemap.xml
+Sitemap: https://cadalogue.cadalogue.workers.dev/sitemap-topics.xml

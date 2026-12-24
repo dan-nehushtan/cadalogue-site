@@ -675,3 +675,16 @@ h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -.03em; line-heigh
   .lp-btns .vt-btn { width: 28px; height: 28px; }
   .fit-chip { margin-left: 0; }
 }
+
+/* ---------- topic pages (/s/...) ---------- */
+.topic-head { padding-bottom: 28px; }
+.topic-tip { max-width: 720px; margin: 18px 0 0; padding: 12px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--text-2); font-size: 14.5px; }
+.topic-tip strong { color: var(--text); margin-right: 6px; }
+.topic-body { padding-bottom: 72px; }
+.topic-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 18px; }
+.topic-bar h2 { font-size: 20px; letter-spacing: -.02em; }
+.topic-bar span, .topic-all { font-size: 13.5px; color: var(--text-3); }
+.topic-all a { color: var(--text-2); text-decoration: underline; }
+.topic-more { margin: 32px 0 8px; }
+.topic-sub { font-size: 20px; letter-spacing: -.02em; margin: 34px 0 14px; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -192,8 +192,8 @@
           "done": false
         },
         {
-          "t": "Real model pages Google can index (nightly import, free)",
-          "done": false
+          "t": "50 topic pages Google can index, with live results (/s/)",
+          "done": true
         },
         {
           "t": "Replace sample entries with real listings (indexer)",
@@ -223,6 +223,10 @@
         {
           "t": "Homepage indexed on Google (24 Dec)",
           "done": true
+        },
+        {
+          "t": "Submit sitemap-topics.xml in Search Console",
+          "done": false
         }
       ]
     },
