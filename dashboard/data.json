@@ -74,6 +74,48 @@
       "caption": "Stop opening 8 tabs to find ONE STL 😤\n\nType once, search them all: Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab, from one page. 3D previews and filters that actually matter: free, no supports, print time, STL / 3MF / STEP.\n\n👀 Coming soon\n🧑‍🎨 Creators: upload once, get found everywhere\n🤖 Can't find it? Describe it and AI designs it\n\nFree. No sign-up. Link in bio 🔗\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #stl #bambulab #cadalogue"
     },
     {
+      "type": "video",
+      "title": "Reel 2: Using CADalogue (full walkthrough)",
+      "src": "../media/reel-2-walkthrough.mp4",
+      "poster": "../media/reel-2-poster.jpg",
+      "format": "1080×1920 · 25 s · no audio (add a trending sound in-app)",
+      "status": "Ready to post",
+      "posted": {
+        "Instagram": false,
+        "TikTok": false,
+        "YouTube Shorts": false
+      },
+      "caption": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nTry it on our preview models: free, no sign-up. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+    },
+    {
+      "type": "video",
+      "title": "Reel 3: Will it fit?",
+      "src": "../media/reel-3-will-it-fit.mp4",
+      "poster": "../media/reel-3-poster.jpg",
+      "format": "1080×1920 · 9 s · no audio (add a trending sound in-app)",
+      "status": "Ready to post",
+      "posted": {
+        "Instagram": false,
+        "TikTok": false,
+        "YouTube Shorts": false
+      },
+      "caption": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+    },
+    {
+      "type": "video",
+      "title": "Reel 4: Drag the print",
+      "src": "../media/reel-4-print-slider.mp4",
+      "poster": "../media/reel-4-poster.jpg",
+      "format": "1080×1920 · 10 s · no audio (add a trending sound in-app)",
+      "status": "Ready to post",
+      "posted": {
+        "Instagram": false,
+        "TikTok": false,
+        "YouTube Shorts": false
+      },
+      "caption": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+    },
+    {
       "type": "image",
       "title": "Link preview card",
       "src": "../assets/og.png",
@@ -115,6 +157,10 @@
       "items": [
         {
           "t": "Catalogue site v0 live on Cloudflare (free)",
+          "done": true
+        },
+        {
+          "t": "Your-printer picker (to scale) + drag-to-layer print slider",
           "done": true
         },
         {
@@ -226,6 +272,10 @@
           "done": true
         },
         {
+          "t": "Reels 2–4 rendered: walkthrough, will it fit, print slider",
+          "done": true
+        },
+        {
           "t": "Create Instagram / TikTok accounts",
           "done": true
         },
@@ -320,6 +370,36 @@
       "post": "3 · Find it or make it (film later)",
       "platform": "TikTok",
       "text": "When the part you need doesn't exist on ANY site 😤 Soon: describe it, AI designs it, you print it. Follow for the launch 👀\n\n#3dprinting #functionalprints #ai #claudeai #3dprinter #engineering #cadalogue"
+    },
+    {
+      "post": "4 · Using CADalogue (full walkthrough) (ready: reel-2-walkthrough.mp4)",
+      "platform": "Instagram",
+      "text": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nTry it on our preview models: free, no sign-up. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+    },
+    {
+      "post": "4 · Using CADalogue (full walkthrough) (ready: reel-2-walkthrough.mp4)",
+      "platform": "TikTok",
+      "text": "Will it fit your printer? 👀 Pick it, spin it, print it layer by layer. Free, link in bio. Which printer do you have? 👇 #3dprinting #3dprinter #bambulab #3dprinted #maker"
+    },
+    {
+      "post": "5 · Will it fit? (ready: reel-3-will-it-fit.mp4)",
+      "platform": "Instagram",
+      "text": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+    },
+    {
+      "post": "5 · Will it fit? (ready: reel-3-will-it-fit.mp4)",
+      "platform": "TikTok",
+      "text": "Too big for the A1 mini, fits the P1S ✅ Is your printer on the list? 👇 #3dprinting #bambulab #a1mini #p1s #3dprinter"
+    },
+    {
+      "post": "6 · Drag the print (ready: reel-4-print-slider.mp4)",
+      "platform": "Instagram",
+      "text": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+    },
+    {
+      "post": "6 · Drag the print (ready: reel-4-print-slider.mp4)",
+      "platform": "TikTok",
+      "text": "Scrubbing through a 3D print like a video ⏯️ What layer do yours usually fail at? 😅 #3dprinting #3dprinter #3dprinted #satisfying #bambulab"
     },
     {
       "post": "Profile bios",

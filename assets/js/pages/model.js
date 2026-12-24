@@ -137,7 +137,7 @@
       chip.className = 'fit-chip ' + (p ? (fits ? 'ok' : 'bad') : '');
       chip.innerHTML = !p ? `${sz.x} × ${sz.y} × ${sz.z} mm` : fits
         ? `${U.ICONS.check || '✓'} Fits ${U.esc(label)}`
-        : `Too big for ${U.esc(label)}: scale it down or split it`;
+        : `Too big for ${U.esc(label)}`;
       const cell = U.qs('#fit-cell');
       if (cell) { cell.querySelector('span').textContent = p ? `Fits ${p.id === 'custom' ? 'your printer' : p.brand + ' ' + p.name}` : 'Fits a 256 mm printer'; cell.querySelector('strong').textContent = (p ? fits : v.fits({ w: 256, d: 256, h: 256 })) ? 'Yes' : 'Split or scale'; }
       if (save) { store.set(p ? (p.id === 'custom' ? p : { id: p.id }) : null); U.track('printer', { printer: p ? p.id : 'none' }); }
