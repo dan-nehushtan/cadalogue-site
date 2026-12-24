@@ -598,7 +598,7 @@ h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -.03em; line-heigh
 .palette-item img:not([src]), .suggest img:not([src]), .drawer-item img:not([src]), .coll-card img:not([src]) { visibility: hidden; }
 @media (max-width: 960px) { .hero { padding-top: 0; min-height: 0; } .hero-stage { aspect-ratio: 5 / 4; max-width: 460px; margin-bottom: -6px; } }
 
-/* GitHub star pill */
+/* pill */
 .gh-star { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text-2); font-size: 13px; font-weight: 600; transition: color .2s, border-color .2s, transform .2s var(--ease); }
 .gh-star svg { width: 16px; height: 16px; transition: transform .4s var(--ease), color .2s; }
 .gh-star:hover { color: var(--text); border-color: #ffb703; transform: translateY(-1px); }

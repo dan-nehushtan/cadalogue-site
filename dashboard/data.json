@@ -2,8 +2,7 @@
   "updated": "2026-12-24",
   "site": {
     "url": "https://cadalogue.co.uk/",
-    "repo": "dan-nehushtan/cadalogue-site",
-    "privateRepo": "dan-nehushtan/CADalogue"
+    "repo": "dan-nehushtan/cadalogue-site"
   },
   "analytics": {
     "provider": "Umami Cloud",
@@ -157,6 +156,10 @@
       "items": [
         {
           "t": "Catalogue site v0 live on Cloudflare (free)",
+          "done": true
+        },
+        {
+          "t": "Dashboard locked with a password",
           "done": true
         },
         {

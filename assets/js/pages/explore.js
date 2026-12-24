@@ -115,7 +115,7 @@
 
   /* ---------- live results: real models from the libraries, click goes to the source ----------
      /api/search (the Cloudflare Worker) merges every library we have keys for. Where there is no
-     Worker (GitHub Pages copy, local preview) it falls back to Sketchfab's open API directly. */
+     Worker (static copy, local preview) it falls back to Sketchfab's open API directly. */
   const LIVE = { key: null, items: [], page: 1, more: false, names: [], ctrl: null, cache: new Map(), timer: null, api: true };
   const liveEl = U.qs('#live');
   function liveQuery() {

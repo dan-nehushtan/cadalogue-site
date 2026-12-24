@@ -15,7 +15,7 @@
     umamiWebsiteId: '59e14e26-829e-46c8-9ca5-0bad2254e75f',
     umamiSrc: 'https://cloud.umami.is/script.js'
   };
-  // not in local previews, and not inside the dashboard's preview frame (it would count as a visit)
+  // not in local previews or preview frames (they would count as visits)
   if (CONFIG.umamiWebsiteId && window.self === window.top && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') {
     const sc = document.createElement('script');
     sc.defer = true; sc.src = CONFIG.umamiSrc; sc.dataset.websiteId = CONFIG.umamiWebsiteId;
