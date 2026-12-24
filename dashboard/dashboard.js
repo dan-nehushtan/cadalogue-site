@@ -20,6 +20,27 @@
   };
   document.querySelectorAll('[data-i]').forEach(i => { i.innerHTML = ICON[i.dataset.i] || ''; });
 
+  /* ---------- don't count the owner's own visits ----------
+     Umami skips any browser with this flag. Opening the dashboard sets it; the button turns it off
+     (remembered, so the next dashboard visit doesn't switch it back on). */
+  (function ownVisits() {
+    const FLAG = 'umami.disabled', KEEP = 'cadalogue.countMe';
+    try {
+      if (!localStorage.getItem(KEEP)) localStorage.setItem(FLAG, '1');
+      const paint = () => {
+        const off = !!localStorage.getItem(FLAG);
+        $('#own-text').textContent = off ? 'Your visits from this browser are not counted.' : 'Your visits from this browser are being counted.';
+        $('#own-btn').textContent = off ? 'Count me' : 'Stop counting me';
+      };
+      $('#own-btn').addEventListener('click', () => {
+        if (localStorage.getItem(FLAG)) { localStorage.removeItem(FLAG); localStorage.setItem(KEEP, '1'); }
+        else { localStorage.setItem(FLAG, '1'); localStorage.removeItem(KEEP); }
+        paint();
+      });
+      paint();
+    } catch (e) { $('#own-text').textContent = 'This browser blocks storage, so your visits are counted.'; $('#own-btn').hidden = true; }
+  })();
+
   const ago = iso => {
     const s = Math.max(0, (Date.now() - new Date(iso)) / 1000);
     if (s < 60) return 'just now';

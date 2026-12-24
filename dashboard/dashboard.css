@@ -160,3 +160,4 @@ a.kpi-tile:hover { transform: translateY(-3px); border-color: var(--line-2); }
 .cap-post { font-size: 13px; font-weight: 600; }
 .cap-card .cap-text { max-height: 220px; flex: 1; }
 .cap-card .btn { align-self: flex-start; }
+.own-visits { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 14px; font-size: 14px; color: var(--text-2); }
