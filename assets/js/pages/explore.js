@@ -64,6 +64,7 @@
     grid.innerHTML = r.length ? r.slice(0, S.shown).map(U.cardHTML).join('')
       : `<div class="empty" style="grid-column:1/-1"><div class="big grad-text">0 matches</div><p>Nothing in the preview catalogue matches. Try fewer filters, or search the source libraries above.</p><button class="btn btn-ghost" id="empty-clear">Clear filters</button></div>`;
     const ec = U.qs('#empty-clear'); if (ec) ec.addEventListener('click', clearAll);
+    U.qs('#filters-done').textContent = `Show ${r.length} result${r.length === 1 ? '' : 's'}`;
     U.qs('#more').hidden = r.length <= S.shown;
     U.qs('#result-count').innerHTML = `<b>${r.length}</b> pick${r.length === 1 ? '' : 's'} from the preview catalogue${S.q ? ` for “${U.esc(S.q)}”` : ''}`;
     U.hydrate(grid);
@@ -212,6 +213,8 @@
   U.qs('#more').addEventListener('click', () => { S.shown += 24; render(); });
   U.qs('#clear-filters').addEventListener('click', clearAll);
   U.qs('#filters-toggle').addEventListener('click', () => { U.qs('#filters').classList.add('open'); U.qs('#scrim').classList.add('on'); });
+
+  U.qs('#filters-done').addEventListener('click', () => { U.closeOverlays(); });
 
   buildFilters();
   render();

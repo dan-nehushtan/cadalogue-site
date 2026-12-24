@@ -168,11 +168,25 @@
   function loadThumb(img) {
     const m = C.model(img.dataset.thumb); if (!m) return;
     const done = () => { img.classList.add('loaded'); const sk = img.parentNode.querySelector('.skeleton'); if (sk) sk.remove(); };
-    if (!window.CAD3D) { img.replaceWith(fallbackArt(m)); done(); return; }
-    window.CAD3D.thumb(m).then(url => {
-      if (!url) { img.replaceWith(fallbackArt(m)); done(); return; }
-      img.onload = done; img.src = url;
-    });
+    // ready-made pictures (tools/make_thumbs.py), so cards don't need the 3D engine
+    img.onload = done;
+    img.onerror = () => { const sk = img.parentNode && img.parentNode.querySelector('.skeleton'); if (sk) sk.remove(); img.replaceWith(fallbackArt(m)); };
+    img.decoding = 'async'; img.src = `assets/thumbs/${m.id}.webp`;
+  }
+
+  /* ---------- phones and small tablets: lighter effects ---------- */
+  const TOUCH = matchMedia('(hover: none), (pointer: coarse)').matches;
+  const LITE = TOUCH || matchMedia('(max-width: 960px)').matches;
+
+  /* ---------- 3D engine, loaded only by pages that show a live model ---------- */
+  let engine = null;
+  function script(src) {
+    return new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(el); });
+  }
+  /** Resolves to window.CAD3D, or null if 3D isn't available. */
+  function load3D() {
+    if (!engine) engine = script('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js').then(() => script('assets/js/shapes.js')).then(() => window.CAD3D || null).catch(e => { console.error(e); return null; });
+    return engine;
   }
   function fallbackArt(m) {
     const d = document.createElement('div');
@@ -196,7 +210,7 @@
         card.addEventListener('pointerleave', () => { card.style.transform = ''; });
       }
     });
-    qsa('.cat-tile:not([data-hyd]), .src-card:not([data-hyd])', root).forEach(t => {
+    if (!TOUCH) qsa('.cat-tile:not([data-hyd]), .src-card:not([data-hyd])', root).forEach(t => {
       t.dataset.hyd = 1;
       t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); });
     });
@@ -268,7 +282,7 @@
       </div></footer>
       <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search">
         <div class="palette-box">
-          <div class="palette-input">${ICONS.search}<input id="palette-input" placeholder="Search models, categories, collections…" autocomplete="off"><kbd>Esc</kbd></div>
+          <div class="palette-input">${ICONS.search}<input id="palette-input" placeholder="Search models, categories, collections…" autocomplete="off"><button class="palette-x" id="palette-x" aria-label="Close search"><kbd>${TOUCH ? 'Close' : 'Esc'}</kbd></button></div>
           <div class="palette-list" id="palette-list"></div>
           <div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
         </div>
@@ -286,6 +300,7 @@
     qs('#saved-btn').addEventListener('click', openDrawer);
     qs('#drawer-close').addEventListener('click', closeOverlays);
     qs('#scrim').addEventListener('click', closeOverlays);
+    qs('#palette-x').addEventListener('click', closeOverlays);
     qs('#open-palette').addEventListener('click', () => openPalette());
     updateBadge(false);
     renderDrawer();
@@ -316,10 +331,16 @@
         track(src ? 'outbound_source' : 'outbound', { host: a.host, source: src ? src.id : undefined, page: document.body.dataset.page });
         return;
       }
+      if (LITE) return; // phones: open straight away, no fade
       e.preventDefault(); document.body.classList.add('leaving');
       setTimeout(() => { location.href = a.href; }, 220);
     });
     addEventListener('pageshow', () => document.body.classList.remove('leaving'));
+    // looping animations only run while they are on screen
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('offscreen', !e.isIntersecting)));
+      qsa('.viz, .marquee, .cta-band, .hero-stage, .hero-copy, .site-footer').forEach(el => io.observe(el));
+    }
     requestAnimationFrame(() => requestAnimationFrame(() => { document.body.classList.add('ready'); reveal(); }));
   }
 
@@ -360,7 +381,7 @@
       p.addEventListener('click', e => { if (e.target === p) closeOverlays(); });
     }
   }
-  function go(href) { closeOverlays(); document.body.classList.add('leaving'); setTimeout(() => { location.href = href; }, 200); }
+  function go(href) { closeOverlays(); if (LITE) { location.href = href; return; } document.body.classList.add('leaving'); setTimeout(() => { location.href = href; }, 200); }
   function renderPalette(q) {
     q = q.trim(); const sections = [];
     if (q) {
@@ -397,5 +418,5 @@
   }
   function hl() { qsa('.palette-item').forEach(el => el.classList.toggle('hl', +el.dataset.i === palIdx)); const h = qs('.palette-item.hl'); if (h) h.scrollIntoView({ block: 'nearest' }); }
 
-  window.UI = { CONFIG, track, ICONS, esc, fmt, qs, qsa, store, shell, cardHTML, collCardHTML, hydrate, reveal, search, score, toast, toggleSave, isSaved, srcMono, openPalette, closeOverlays, loadThumb };
+  window.UI = { CONFIG, track, ICONS, esc, fmt, qs, qsa, store, shell, cardHTML, collCardHTML, hydrate, reveal, search, score, toast, toggleSave, isSaved, srcMono, openPalette, closeOverlays, loadThumb, load3D, LITE, TOUCH };
 })();

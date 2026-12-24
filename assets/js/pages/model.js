@@ -63,11 +63,13 @@
   const FILAMENTS = [m.color, '#e9ecef', '#2b2d42', '#ff6b35', '#2ec4b6', '#7b61ff', '#f72585', '#ffb703'].filter((c, i, a) => a.indexOf(c) === i).slice(0, 7);
   const sw = U.qs('#swatches');
   sw.innerHTML = FILAMENTS.map((c, i) => `<button class="swatch ${i ? '' : 'on'}" style="--c:${c}" data-c="${c}" aria-label="Filament ${c}"></button>`).join('');
+  if (U.TOUCH) U.qs('#viewer-hint').lastChild.textContent = 'Swipe to spin · pinch to zoom';
+  function startViewer(D) {
   let v = null;
   const hooks = {};
-  if (window.CAD3D) {
+  if (D) {
     try {
-      v = window.CAD3D.viewer(U.qs('#viewer'), m, { onClip: k => hooks.clip && hooks.clip(k), onPlayEnd: () => hooks.end && hooks.end() });
+      v = D.viewer(U.qs('#viewer'), m, { onClip: k => hooks.clip && hooks.clip(k), onPlayEnd: () => hooks.end && hooks.end() });
     } catch (e) { console.error(e); }
   }
   if (!v) {
@@ -153,6 +155,7 @@
     addEventListener('themechange', e => v.setTheme(e.detail !== 'light'));
     U.qs('#viewer').addEventListener('pointerdown', () => { U.qs('#viewer-hint').style.opacity = 0; }, { once: true });
   }
+  }
 
   /* ---------- tabs ---------- */
   const h = Math.floor(m.hours), min = Math.round((m.hours - h) * 60);
@@ -198,6 +201,7 @@
   U.qs('#related-title').textContent = `More ${cat.name.toLowerCase()}`;
 
   U.hydrate();
+  U.load3D().then(startViewer);
 
   function licenceText(l) {
     if (l.startsWith('CC BY-NC')) return 'Free to print, share and remix with credit, but not for commercial use.';

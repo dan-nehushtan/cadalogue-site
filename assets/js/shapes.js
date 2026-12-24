@@ -10,6 +10,8 @@
   const PI = Math.PI, TAU = PI * 2;
   const UP = new T.Vector3(0, 1, 0);
   const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TOUCH = !!window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const LITE = TOUCH || (!!window.matchMedia && window.matchMedia('(max-width: 960px)').matches);
   const FLAT_SHAPES = ['dice', 'creature', 'planter', 'tiles', 'tower'];
 
   /* ---------- material with layer lines + print clipping ---------- */
@@ -587,6 +589,24 @@
     return { target, dist };
   }
 
+  /* ---------- sharpness that adapts: start crisp, step down if the device can't keep up ---------- */
+  function sharpness(renderer, resize) {
+    let ratio = Math.min(window.devicePixelRatio || 1, LITE ? 1.75 : 2), n = 0, sum = 0, before = null, fixed = false;
+    renderer.setPixelRatio(ratio);
+    return function (ms) { // time since the previous drawn frame
+      if (ms > 250) { n = sum = 0; return; } // was paused or in the background
+      sum += ms;
+      if (++n < 40) return;
+      const avg = sum / n; n = sum = 0;
+      if (fixed) return;
+      const set = r => { ratio = r; renderer.setPixelRatio(r); resize(); };
+      // less sharp but no faster: something else sets the pace (e.g. battery saver's 30 fps), so go back
+      if (before && avg > before.avg * 0.9) { set(before.ratio); fixed = true; return; }
+      before = null;
+      if (avg > 24 && ratio > 0.8) { before = { avg, ratio }; set(Math.max(0.8, ratio * 0.78)); }
+    };
+  }
+
   /* ---------- thumbnails (one shared offscreen renderer) ---------- */
   let TR = null;
   function thumbCtx() {
@@ -631,7 +651,7 @@
   /* ---------- orbit controls (small, dependency-free) ---------- */
   function orbit(canvas, state, onChange) {
     let drag = null; const pts = new Map(); let pinch = 0;
-    canvas.style.touchAction = 'none';
+    canvas.style.touchAction = TOUCH ? 'pan-y' : 'none'; // phones: swipe up/down still scrolls the page
     canvas.addEventListener('pointerdown', e => { pts.set(e.pointerId, e); canvas.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY }; state.idle = 0; state.vt = state.vp = 0; });
     canvas.addEventListener('pointermove', e => {
       if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
@@ -709,11 +729,14 @@
   function viewer(el, model, opts) {
     opts = opts || {};
     const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = LITE ? T.PCFShadowMap : T.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false; // redrawn only when something that casts a shadow changes
     el.appendChild(renderer.domElement);
-    const scene = new T.Scene(); const key = lights(scene, true);
+    const scene = new T.Scene(); const key = lights(scene, true); if (LITE) key.shadow.mapSize.set(512, 512);
+    let dirty = true, seen = '';     // draw only when the view or the model changed
+    const touch = shadows => { dirty = true; if (shadows) renderer.shadowMap.needsUpdate = true; };
+    touch(true);
     let dark = document.documentElement.dataset.theme !== 'light';
     let bed = plate(dark); scene.add(bed);
     const camera = new T.PerspectiveCamera(35, 1, 0.05, 200);
@@ -735,11 +758,13 @@
     let play = null;                 // { speed } while auto-playing
     orbit(renderer.domElement, st, () => {});
 
-    function resize() { const w = el.clientWidth, h = el.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    function resize() { const w = el.clientWidth, h = el.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); touch(false); }
+    const pace = sharpness(renderer, resize);
     const ro = new ResizeObserver(resize); ro.observe(el); resize();
     const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(el);
 
     function applyClip() {
+      touch(!!rig || clip == null);
       const u = obj.userData.mat.userData.u, h = obj.userData.height;
       if (clip == null) { u.uClip.value = 1e5; nz.visible = false; if (ghost) ghost.visible = false; if (rig) { rig.userData.gantry.position.y = rig.userData.H; rig.userData.xBar.position.z = 0; } return; }
       if (!ghost) { ghost = obj.clone(); ghost.traverse(o => { if (o.isMesh) o.material = ghostMat; }); scene.add(ghost); }
@@ -754,6 +779,7 @@
       return sizeMm.z <= p.h && ((sizeMm.x <= p.w && sizeMm.y <= p.d) || (sizeMm.y <= p.w && sizeMm.x <= p.d));
     }
     function reframe() {
+      touch(true);
       let R, tgt;
       if (rig && rig.visible) { const { W, D, H } = rig.userData; R = 0.5 * Math.hypot(W, D, H) * 1.08; tgt = new T.Vector3(0, H * 0.42, 0); }
       else { R = Math.max(obj.userData.radius, 0.9) * 1.02; tgt = new T.Vector3(0, obj.userData.height * 0.45, 0); }
@@ -773,12 +799,12 @@
       applyClip(); reframe();
     }
 
-    let last = performance.now();
+    let last = performance.now(), drawn = 0;
     function tick(now) {
       if (!running) return;
       requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!visible) return;
+      if (!visible || document.hidden) return;
       st.idle += dt;
       if (st.auto && st.idle > 2.5 && !play) st.theta += dt * 0.35;
       else { st.theta += st.vt * 0.9; st.phi = clamp(st.phi + st.vp * 0.9, 0.12, PI / 2 - 0.02); st.vt *= 0.9; st.vp *= 0.9; }
@@ -795,17 +821,22 @@
       }
       camera.position.set(target.x + st.dist * Math.sin(st.theta) * Math.sin(st.phi), target.y + st.dist * Math.cos(st.phi), target.z + st.dist * Math.cos(st.theta) * Math.sin(st.phi));
       camera.lookAt(target);
+      const view = st.theta.toFixed(4) + st.phi.toFixed(4) + st.dist.toFixed(3) + target.y;
+      if (view === seen && !dirty && !nz.visible) { drawn = 0; return; }
+      seen = view; dirty = false;
+      if (drawn) pace(now - drawn);
+      drawn = now;
       renderer.render(scene, camera);
     }
     requestAnimationFrame(tick);
 
     return {
-      setColor(c) { obj.userData.mat.color.set(c); },
-      setLayers(on) { obj.userData.mat.userData.u.uLayer.value = on ? 1 : 0; },
-      setWire(on) { obj.userData.mat.wireframe = on; },
+      setColor(c) { obj.userData.mat.color.set(c); touch(false); },
+      setLayers(on) { obj.userData.mat.userData.u.uLayer.value = on ? 1 : 0; touch(false); },
+      setWire(on) { obj.userData.mat.wireframe = on; touch(true); },
       setPlate(on) { plateOn = on; bed.visible = on && !printer; if (rig) rig.visible = on; reframe(); },
       setAuto(on) { st.auto = on; },
-      setTheme(isDark) { if (isDark === dark) return; dark = isDark; scene.remove(bed); bed = plate(dark); bed.visible = plateOn && !printer; scene.add(bed); if (printer) setPrinterInternal(printer); },
+      setTheme(isDark) { if (isDark === dark) return; dark = isDark; scene.remove(bed); bed = plate(dark); bed.visible = plateOn && !printer; scene.add(bed); touch(true); if (printer) setPrinterInternal(printer); },
       reset() { Object.assign(st, home, { vt: 0, vp: 0, idle: 0 }); target = homeTarget.clone(); },
       /* printer: null for the plain plate */
       setPrinter(p) { setPrinterInternal(p); return fitsIn(p); },
@@ -827,7 +858,6 @@
   /* ---------- hero: models "print" themselves in a loop ---------- */
   function hero(el, models, onChange) {
     const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping;
     el.appendChild(renderer.domElement);
     const scene = new T.Scene(); lights(scene, false);
@@ -846,7 +876,7 @@
       ring.rotation.x = -PI / 2; ring.position.y = 0.002; stage.add(ring); rings.push(ring);
     }
     // particles
-    const N = 380, pp = new Float32Array(N * 3);
+    const N = LITE ? 160 : 380, pp = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) { const a = Math.random() * TAU, r = 1.6 + Math.random() * 2.4; pp[i * 3] = Math.cos(a) * r; pp[i * 3 + 1] = Math.random() * 3.2; pp[i * 3 + 2] = Math.sin(a) * r; }
     const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pp, 3));
     const dots = new T.Points(pg, new T.PointsMaterial({ color: 0xbfc8ff, size: 0.025, transparent: true, opacity: 0.7, depthWrite: false }));
@@ -854,26 +884,38 @@
 
     const nz = nozzle(); stage.add(nz);
     const ghostMat = new T.MeshBasicMaterial({ color: 0x9fb0ff, wireframe: true, transparent: true, opacity: 0.1 });
-    let idx = 0, cur = null, ghost = null, phase = 'print', t = 0, running = true, visible = true;
+    let idx = 0, cur = null, ghost = null, phase = 'print', t = 0, ready = false, running = true, visible = true;
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-    window.addEventListener('pointermove', e => { mouse.tx = (e.clientX / innerWidth - 0.5); mouse.ty = (e.clientY / innerHeight - 0.5); });
+    if (!TOUCH) window.addEventListener('pointermove', e => { mouse.tx = (e.clientX / innerWidth - 0.5); mouse.ty = (e.clientY / innerHeight - 0.5); });
 
+    // each model is built once and kept, so the loop never stutters on a rebuild
+    const kits = new Map();
+    function prepare(m) {
+      let k = kits.get(m.id);
+      if (!k) {
+        const obj = build(m), gh = obj.clone(); gh.traverse(o => { if (o.isMesh) o.material = ghostMat; });
+        k = { obj, ghost: gh }; kits.set(m.id, k);
+      }
+      return k;
+    }
     function next() {
-      if (cur) { stage.remove(cur); disposeObj(cur); }
-      if (ghost) { stage.remove(ghost); }
+      if (cur) stage.remove(cur);
+      if (ghost) stage.remove(ghost);
       const m = models[idx % models.length]; idx++;
-      cur = build(m); stage.add(cur);
-      ghost = cur.clone(); ghost.traverse(o => { if (o.isMesh) o.material = ghostMat; }); stage.add(ghost);
+      const kit = prepare(m);
+      cur = kit.obj; stage.add(cur);
+      ghost = kit.ghost; ghost.visible = true; stage.add(ghost);
       phase = REDUCED ? 'hold' : 'print'; t = 0;
       cur.userData.mat.userData.u.uClip.value = REDUCED ? 1e5 : -0.02;
       cur.scale.setScalar(1);
       if (onChange) onChange(m);
     }
     function resize() { const w = el.clientWidth, h = el.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    const pace = sharpness(renderer, resize);
     const ro = new ResizeObserver(resize); ro.observe(el); resize();
     const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(el);
     next();
-    let last = performance.now(), spin = 0;
+    let last = performance.now(), drawn = last, spin = 0;
     function tick(now) {
       if (!running) return; requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -884,9 +926,10 @@
         const k = Math.min(1, t / 3.6), y = -0.02 + (h + 0.05) * easeInOut(k); u.uClip.value = y;
         nz.visible = true; const a = t * 10, rr = Math.max(0.25, cur.userData.radius * 0.5);
         nz.position.set(Math.cos(a) * rr * (0.35 + 0.65 * Math.abs(Math.sin(a * 0.31))), y + 0.01, Math.sin(a * 1.27) * rr * 0.7);
-        if (k >= 1) { phase = 'hold'; t = 0; u.uClip.value = 1e5; nz.visible = false; ghost.visible = false; }
+        if (k >= 1) { phase = 'hold'; t = 0; u.uClip.value = 1e5; nz.visible = false; ghost.visible = false; ready = false; }
       } else if (phase === 'hold') {
         nz.visible = false;
+        if (!ready && t > 0.8) { ready = true; prepare(models[idx % models.length]); } // build the next one while this one rests
         if (t > (REDUCED ? 6 : 2.8)) { phase = 'out'; t = 0; }
       } else if (phase === 'out') {
         const k = Math.min(1, t / 0.45); cur.scale.setScalar(1 - easeInOut(k) * 0.98); cur.position.y = k * 0.3;
@@ -898,6 +941,7 @@
       mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
       camera.position.set(Math.sin(mouse.x * 0.6) * 5.6, 2.5 - mouse.y * 1.2, Math.cos(mouse.x * 0.6) * 5.6);
       camera.lookAt(0, 0.8, 0);
+      pace(now - drawn); drawn = now;
       renderer.render(scene, camera);
     }
     requestAnimationFrame(tick);

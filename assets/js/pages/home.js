@@ -37,22 +37,27 @@
 
   // hero 3D
   const stage = U.qs('#hero-stage');
-  const heroIds = ['planetary-gearbox', 'twisted-spiral-vase', 'articulated-dragon', 'lattice-sphere', 'model-rocket', 'voronoi-lamp', 'trefoil-sculpture', 'herringbone-gear-set'];
-  if (window.CAD3D) {
-    try {
-      window.CAD3D.hero(stage, heroIds.map(C.model), m => {
-        const el = U.qs('#hero-model');
-        el.style.opacity = 0;
-        setTimeout(() => { el.innerHTML = `<a href="model.html?id=${m.id}">${U.esc(m.title)}</a> <span class="muted">· ${U.esc(C.source(m.source).name)}</span>`; el.style.transition = 'opacity .4s'; el.style.opacity = 1; }, 150);
-      });
-    } catch (e) { console.error(e); document.documentElement.classList.add('no-webgl'); }
-  } else document.documentElement.classList.add('no-webgl');
+  const heroIds = ['planetary-gearbox', 'twisted-spiral-vase', 'articulated-dragon', 'lattice-sphere', 'model-rocket', 'voronoi-lamp', 'trefoil-sculpture'].concat(U.LITE ? [] : ['herringbone-gear-set']); // the gear set is heavy to build
+  const noStage = () => document.documentElement.classList.add('no-webgl');
+  const startStage = () => U.load3D().then(D => {
+    if (!D) return noStage();
+    D.hero(stage, heroIds.map(C.model), m => {
+      const el = U.qs('#hero-model');
+      el.style.opacity = 0;
+      setTimeout(() => { el.innerHTML = `<a href="model.html?id=${m.id}">${U.esc(m.title)}</a> <span class="muted">· ${U.esc(C.source(m.source).name)}</span>`; el.style.transition = 'opacity .4s'; el.style.opacity = 1; }, 150);
+    });
+  }).catch(e => { console.error(e); noStage(); });
+  // let the page and its search box appear first, then bring in the 3D
+  if (document.readyState === 'complete') startStage(); else addEventListener('load', startStage, { once: true });
 
   // typewriter placeholder
   const input = U.qs('#hero-q');
   const phrases = ['herringbone gears…', 'a phone stand…', 'articulated dragon…', 'Raspberry Pi 5 case…', 'cable clips…', 'low-poly planter…'];
   let pi = 0, ci = 0, del = false;
-  (function type() {
+  if (U.LITE) { // phones: swap whole phrases instead of typing letter by letter
+    const swap = () => { if (document.activeElement !== input) input.placeholder = phrases[pi = (pi + 1) % phrases.length]; };
+    input.placeholder = phrases[0]; setInterval(swap, 3000);
+  } else (function type() {
     const p = phrases[pi];
     if (document.activeElement !== input && !input.value) input.placeholder = 'Search ' + p.slice(0, ci);
     if (!del && ci < p.length) ci++; else if (!del) { del = true; return setTimeout(type, 1600); }
@@ -84,8 +89,9 @@
   document.addEventListener('click', e => { if (!e.target.closest('.hero-search')) box.classList.remove('open'); });
   U.qs('#hero-form').addEventListener('submit', e => {
     e.preventDefault();
-    const q = input.value.trim();
+    const q = input.value.trim(), to = 'explore.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+    if (U.LITE) { location.href = to; return; }
     document.body.classList.add('leaving');
-    setTimeout(() => { location.href = 'explore.html' + (q ? '?q=' + encodeURIComponent(q) : ''); }, 200);
+    setTimeout(() => { location.href = to; }, 200);
   });
 })();
