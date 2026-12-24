@@ -134,15 +134,15 @@
           "done": true
         },
         {
-          "t": "API keys in Cloudflare: Thingiverse ✓, Cults3D ✓ (rate-limited, retry), MyMiniFactory to do",
-          "done": false
-        },
-        {
-          "t": "Search API live (Cloudflare Worker): Sketchfab + Thingiverse merged",
+          "t": "API keys in Cloudflare: Thingiverse ✓, MyMiniFactory ✓, Cults3D ✓ (rate-limited, retry)",
           "done": true
         },
         {
-          "t": "Live results from 4 libraries in one search (free, via Cloudflare)",
+          "t": "Search API live (Cloudflare Worker): Sketchfab + Thingiverse + MyMiniFactory merged",
+          "done": true
+        },
+        {
+          "t": "Live results from 4 libraries in one search (3 of 4 live; Cults3D waiting on its rate limit)",
           "done": false
         },
         {
