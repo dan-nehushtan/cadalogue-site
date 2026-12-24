@@ -199,6 +199,30 @@
       models: ['polyhedral-dice', 'dungeon-tiles', 'ruined-tower', 'card-deck-box', 'marble-run', 'keycap-set'] }
   ];
 
+  /* Printers: build volume in mm (width x depth x height, manufacturer specs) and frame style
+     for the viewer ('box' = enclosed/CoreXY, 'slinger' = moving-bed with an upright gantry). */
+  const PRINTERS = [
+    { id: 'bambu-a1-mini', brand: 'Bambu Lab', name: 'A1 mini', w: 180, d: 180, h: 180, kind: 'slinger' },
+    { id: 'bambu-a1', brand: 'Bambu Lab', name: 'A1', w: 256, d: 256, h: 256, kind: 'slinger' },
+    { id: 'bambu-p1s', brand: 'Bambu Lab', name: 'P1S / P1P', w: 256, d: 256, h: 256, kind: 'box' },
+    { id: 'bambu-x1c', brand: 'Bambu Lab', name: 'X1 Carbon', w: 256, d: 256, h: 256, kind: 'box' },
+    { id: 'bambu-h2d', brand: 'Bambu Lab', name: 'H2D', w: 350, d: 320, h: 325, kind: 'box' },
+    { id: 'prusa-mini', brand: 'Prusa', name: 'MINI+', w: 180, d: 180, h: 180, kind: 'slinger' },
+    { id: 'prusa-mk4s', brand: 'Prusa', name: 'MK4S', w: 250, d: 210, h: 220, kind: 'slinger' },
+    { id: 'prusa-core-one', brand: 'Prusa', name: 'CORE One', w: 250, d: 220, h: 270, kind: 'box' },
+    { id: 'prusa-xl', brand: 'Prusa', name: 'XL', w: 360, d: 360, h: 360, kind: 'box' },
+    { id: 'creality-ender3-v3-se', brand: 'Creality', name: 'Ender-3 V3 SE', w: 220, d: 220, h: 250, kind: 'slinger' },
+    { id: 'creality-k1c', brand: 'Creality', name: 'K1 / K1C', w: 220, d: 220, h: 250, kind: 'box' },
+    { id: 'creality-k1-max', brand: 'Creality', name: 'K1 Max', w: 300, d: 300, h: 300, kind: 'box' },
+    { id: 'creality-k2-plus', brand: 'Creality', name: 'K2 Plus', w: 350, d: 350, h: 350, kind: 'box' },
+    { id: 'elegoo-centauri-carbon', brand: 'Elegoo', name: 'Centauri Carbon', w: 256, d: 256, h: 256, kind: 'box' },
+    { id: 'elegoo-neptune4-pro', brand: 'Elegoo', name: 'Neptune 4 Pro', w: 225, d: 225, h: 265, kind: 'slinger' },
+    { id: 'anycubic-kobra3', brand: 'Anycubic', name: 'Kobra 3', w: 250, d: 250, h: 260, kind: 'slinger' },
+    { id: 'anycubic-kobra-s1', brand: 'Anycubic', name: 'Kobra S1', w: 250, d: 250, h: 250, kind: 'box' },
+    { id: 'qidi-q1-pro', brand: 'QIDI', name: 'Q1 Pro', w: 245, d: 245, h: 240, kind: 'box' },
+    { id: 'voron-24-350', brand: 'Voron', name: '2.4 (350)', w: 350, d: 350, h: 340, kind: 'box' }
+  ];
+
   const byId = {};
   MODELS.forEach(m => { byId[m.id] = m; });
 
@@ -208,7 +232,8 @@
   }
 
   window.CATALOG = {
-    SOURCES, CATEGORIES, MODELS, COLLECTIONS,
+    SOURCES, CATEGORIES, MODELS, COLLECTIONS, PRINTERS,
+    printer: id => PRINTERS.find(p => p.id === id),
     model: id => byId[id],
     source: id => SOURCES.find(s => s.id === id),
     category: id => CATEGORIES.find(c => c.id === id),

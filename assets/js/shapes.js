@@ -663,6 +663,48 @@
     return g;
   }
 
+  /* ---------- printer rig: the user's printer drawn to scale around the model ----------
+     p = { w, d, h (mm), kind: 'box' | 'slinger' }, upm = scene units per mm. Simple, light frames
+     (no downloaded printer CAD): bed with a 10 mm grid, build-volume outline, posts and a gantry. */
+  function printerRig(p, upm, dark, fits) {
+    const g = new T.Group();
+    const W = p.w * upm, D = p.d * upm, H = p.h * upm, M = Math.max(W, D, H);
+    const b = M * 0.022, pad = M * 0.07, t = M * 0.025;
+    const metal = new T.MeshStandardMaterial({ color: dark ? 0x59607a : 0x9aa3b4, metalness: 0.15, roughness: 0.5 });
+    const bedMat = new T.MeshStandardMaterial({ color: dark ? 0x171a22 : 0xdfe3ea, roughness: 0.8, metalness: 0.15 });
+    const bed = new T.Mesh(new T.BoxGeometry(W + pad * 0.6, t, D + pad * 0.6), bedMat);
+    bed.position.y = -t / 2 - 0.002; bed.receiveShadow = true; g.add(bed);
+    // 10 mm grid on the printable area, every 50 mm brighter
+    const minor = [], major = [];
+    for (let x = 0; x <= p.w + 0.01; x += 10) (x % 50 ? minor : major).push(x * upm - W / 2, 0, -D / 2, x * upm - W / 2, 0, D / 2);
+    for (let z = 0; z <= p.d + 0.01; z += 10) (z % 50 ? minor : major).push(-W / 2, 0, z * upm - D / 2, W / 2, 0, z * upm - D / 2);
+    const lines = (arr, color, op) => { const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(arr, 3)); const l = new T.LineSegments(geo, new T.LineBasicMaterial({ color, transparent: true, opacity: op })); l.position.y = 0.002; return l; };
+    g.add(lines(minor, dark ? 0x2a2e3c : 0xc3c9d4, 0.9), lines(major, dark ? 0x454b60 : 0xa3abba, 1));
+    // build volume outline (red if the model doesn't fit)
+    const vol = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(W, H, D)), new T.LineBasicMaterial({ color: fits ? 0x7b8cff : 0xff5d73, transparent: true, opacity: fits ? 0.55 : 0.9 }));
+    vol.position.y = H / 2; g.add(vol);
+    const beam = (w, h, d, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), metal); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+    const top = H + pad, X = W / 2 + pad, Z = D / 2 + pad;
+    if (p.kind === 'slinger') {
+      // moving bed on a rail, two uprights and a top bar
+      beam(b * 1.4, b, D + pad * 3, 0, -t - b / 2, 0);
+      [-1, 1].forEach(sx => beam(b, top + t, b * 1.6, sx * X, (top - t) / 2, 0));
+      beam(W + pad * 2 + b, b, b * 1.6, 0, top, 0);
+    } else {
+      // enclosed / CoreXY: four posts, top and bottom frames
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => beam(b, top + t + b, b, sx * X, (top - t) / 2, sz * Z));
+      [-t - b / 2, top].forEach(y => { beam(X * 2 + b, b, b, 0, y, -Z); beam(X * 2 + b, b, b, 0, y, Z); beam(b, b, Z * 2 + b, -X, y, 0); beam(b, b, Z * 2 + b, X, y, 0); });
+    }
+    // gantry: an X bar that carries the print head (follows its height and, on enclosed printers,
+    // its depth along two side rails); on a bed-slinger it rides the uprights
+    const gantry = new T.Group(); g.add(gantry);
+    const xBar = new T.Mesh(new T.BoxGeometry(X * 2, b * 0.8, b * 0.8), metal); xBar.castShadow = true; gantry.add(xBar);
+    if (p.kind !== 'slinger') [-1, 1].forEach(sx => { const r = new T.Mesh(new T.BoxGeometry(b * 0.8, b * 0.8, Z * 2), metal); r.position.x = sx * X; gantry.add(r); });
+    gantry.position.y = H;
+    g.userData = { W, D, H, gantry, xBar, slinger: p.kind === 'slinger' };
+    return g;
+  }
+
   /* ---------- interactive viewer (model page) ---------- */
   function viewer(el, model, opts) {
     opts = opts || {};
@@ -671,23 +713,65 @@
     renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
     el.appendChild(renderer.domElement);
-    const scene = new T.Scene(); lights(scene, true);
+    const scene = new T.Scene(); const key = lights(scene, true);
     let dark = document.documentElement.dataset.theme !== 'light';
     let bed = plate(dark); scene.add(bed);
-    const camera = new T.PerspectiveCamera(35, 1, 0.05, 100);
+    const camera = new T.PerspectiveCamera(35, 1, 0.05, 200);
     let obj = build(model, opts.color); scene.add(obj);
     const nz = nozzle(); scene.add(nz);
-    const ghostMat = new T.MeshBasicMaterial({ color: 0x8ea2ff, wireframe: true, transparent: true, opacity: 0.12 });
+    const ghostMat = new T.MeshBasicMaterial({ color: 0x8ea2ff, wireframe: true, transparent: true, opacity: 0.14 });
     let ghost = null;
+    // real size: the shape's proportions, scaled so its longest side = the listed size
+    const sizeU = new T.Box3().setFromObject(obj).getSize(new T.Vector3());
+    const longest = Math.max.apply(null, model.size || [100]);
+    const mmPerU = longest / Math.max(sizeU.x, sizeU.y, sizeU.z), upm = 1 / mmPerU;
+    const sizeMm = { x: Math.round(sizeU.x * mmPerU), y: Math.round(sizeU.z * mmPerU), z: Math.round(sizeU.y * mmPerU) }; // x × y footprint, z height
     const f = frame(camera, obj, new T.Vector3(1.3, 0.75, 1.6));
     const st = { theta: Math.atan2(1.3, 1.6), phi: Math.acos(0.75 / Math.hypot(1.3, 0.75, 1.6)), dist: f.dist, min: f.dist * 0.4, max: f.dist * 2.5, vt: 0, vp: 0, idle: 999, auto: !REDUCED };
-    const home = { theta: st.theta, phi: st.phi, dist: st.dist };
-    let target = f.target.clone(), sim = null, running = true, visible = true;
+    let home = { theta: st.theta, phi: st.phi, dist: st.dist };
+    let target = f.target.clone(), homeTarget = target.clone(), running = true, visible = true;
+    let rig = null, printer = null, plateOn = true;
+    let clip = null;                 // 0..1 while showing a partial print, null = finished model
+    let play = null;                 // { speed } while auto-playing
     orbit(renderer.domElement, st, () => {});
 
     function resize() { const w = el.clientWidth, h = el.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
     const ro = new ResizeObserver(resize); ro.observe(el); resize();
     const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(el);
+
+    function applyClip() {
+      const u = obj.userData.mat.userData.u, h = obj.userData.height;
+      if (clip == null) { u.uClip.value = 1e5; nz.visible = false; if (ghost) ghost.visible = false; if (rig) { rig.userData.gantry.position.y = rig.userData.H; rig.userData.xBar.position.z = 0; } return; }
+      if (!ghost) { ghost = obj.clone(); ghost.traverse(o => { if (o.isMesh) o.material = ghostMat; }); scene.add(ghost); }
+      ghost.visible = true;
+      const y = clip >= 1 ? h + 0.001 : Math.max(0.0005, clip * h);
+      u.uClip.value = clip >= 1 ? 1e5 : y;
+      nz.visible = clip < 1; nz.position.y = y;
+      if (rig) rig.userData.gantry.position.y = y + 0.42;
+    }
+    function fitsIn(p) {
+      if (!p) return true;
+      return sizeMm.z <= p.h && ((sizeMm.x <= p.w && sizeMm.y <= p.d) || (sizeMm.y <= p.w && sizeMm.x <= p.d));
+    }
+    function reframe() {
+      let R, tgt;
+      if (rig && rig.visible) { const { W, D, H } = rig.userData; R = 0.5 * Math.hypot(W, D, H) * 1.08; tgt = new T.Vector3(0, H * 0.42, 0); }
+      else { R = Math.max(obj.userData.radius, 0.9) * 1.02; tgt = new T.Vector3(0, obj.userData.height * 0.45, 0); }
+      // narrow (phone) viewers: fit the width as well as the height
+      const dist = R / Math.sin(Math.atan(Math.tan(camera.fov * PI / 360) * Math.min(1, camera.aspect * 1.08)));
+      target = tgt; homeTarget = tgt.clone();
+      Object.assign(st, { dist, min: dist * 0.25, max: dist * 2.5, idle: 0 });
+      home = { theta: st.theta, phi: st.phi, dist };
+      const sc = Math.max(3, R * 1.3), c = key.shadow.camera; c.left = c.bottom = -sc; c.right = c.top = sc; c.far = Math.max(30, R * 8); c.updateProjectionMatrix();
+      key.position.set(3, 6, 4).multiplyScalar(Math.max(1, R / 2.2));
+    }
+    function setPrinterInternal(p) {
+      if (rig) { scene.remove(rig); rig.traverse(o => { if (o.geometry) o.geometry.dispose(); }); rig = null; }
+      printer = p || null;
+      if (printer) { rig = printerRig(printer, upm, dark, fitsIn(printer)); rig.visible = plateOn; scene.add(rig); }
+      bed.visible = plateOn && !printer;
+      applyClip(); reframe();
+    }
 
     let last = performance.now();
     function tick(now) {
@@ -696,14 +780,18 @@
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (!visible) return;
       st.idle += dt;
-      if (st.auto && st.idle > 2.5) st.theta += dt * 0.35;
+      if (st.auto && st.idle > 2.5 && !play) st.theta += dt * 0.35;
       else { st.theta += st.vt * 0.9; st.phi = clamp(st.phi + st.vp * 0.9, 0.12, PI / 2 - 0.02); st.vt *= 0.9; st.vp *= 0.9; }
-      if (sim) {
-        sim.t += dt; const h = obj.userData.height, k = Math.min(1, sim.t / sim.dur);
-        const y = -0.02 + (h + 0.04) * easeInOut(k); obj.userData.mat.userData.u.uClip.value = y;
-        nz.visible = k < 1; const a = sim.t * 9; const rr = Math.max(0.2, obj.userData.radius * 0.55);
-        nz.position.set(Math.cos(a) * rr * (0.4 + 0.6 * Math.abs(Math.sin(a * 0.37))), y, Math.sin(a * 1.3) * rr * 0.7);
-        if (k >= 1) { obj.userData.mat.userData.u.uClip.value = 1e5; if (ghost) ghost.visible = false; sim = null; if (opts.onSimEnd) opts.onSimEnd(); }
+      if (play) {
+        clip = Math.min(1, (clip || 0) + dt * play.speed);
+        applyClip(); if (opts.onClip) opts.onClip(clip);
+        if (clip >= 1) { play = null; if (opts.onPlayEnd) opts.onPlayEnd(); }
+      }
+      if (clip != null && clip < 1) {
+        const a = now / 1000 * 9, rr = Math.max(0.2, obj.userData.radius * 0.55);
+        nz.position.x = Math.cos(a) * rr * (0.4 + 0.6 * Math.abs(Math.sin(a * 0.37)));
+        nz.position.z = Math.sin(a * 1.3) * rr * 0.7;
+        if (rig && !rig.userData.slinger) rig.userData.xBar.position.z = nz.position.z;
       }
       camera.position.set(target.x + st.dist * Math.sin(st.theta) * Math.sin(st.phi), target.y + st.dist * Math.cos(st.phi), target.z + st.dist * Math.cos(st.theta) * Math.sin(st.phi));
       camera.lookAt(target);
@@ -715,14 +803,21 @@
       setColor(c) { obj.userData.mat.color.set(c); },
       setLayers(on) { obj.userData.mat.userData.u.uLayer.value = on ? 1 : 0; },
       setWire(on) { obj.userData.mat.wireframe = on; },
-      setPlate(on) { bed.visible = on; },
+      setPlate(on) { plateOn = on; bed.visible = on && !printer; if (rig) rig.visible = on; reframe(); },
       setAuto(on) { st.auto = on; },
-      setTheme(isDark) { if (isDark === dark) return; dark = isDark; scene.remove(bed); bed = plate(dark); scene.add(bed); },
-      reset() { Object.assign(st, home, { vt: 0, vp: 0, idle: 0 }); },
-      simulate(dur) {
-        if (!ghost) { ghost = obj.clone(); ghost.traverse(o => { if (o.isMesh) o.material = ghostMat; }); scene.add(ghost); }
-        ghost.visible = true; sim = { t: 0, dur: dur || 6 };
-      },
+      setTheme(isDark) { if (isDark === dark) return; dark = isDark; scene.remove(bed); bed = plate(dark); bed.visible = plateOn && !printer; scene.add(bed); if (printer) setPrinterInternal(printer); },
+      reset() { Object.assign(st, home, { vt: 0, vp: 0, idle: 0 }); target = homeTarget.clone(); },
+      /* printer: null for the plain plate */
+      setPrinter(p) { setPrinterInternal(p); return fitsIn(p); },
+      fits: fitsIn,
+      sizeMm() { return Object.assign({}, sizeMm); },
+      /* print progress: k in 0..1 (null = finished model) */
+      setClip(k) { play = null; clip = k == null ? null : Math.max(0, Math.min(1, k)); applyClip(); },
+      play(seconds) { if (clip == null || clip >= 1) clip = 0; play = { speed: 1 / (seconds || 8) }; applyClip(); },
+      pause() { play = null; },
+      playing() { return !!play; },
+      // kept for older callers: run the whole print once
+      simulate(dur) { clip = 0; play = { speed: 1 / (dur || 6) }; applyClip(); },
       dims() { return obj.userData; },
       dispose() { running = false; ro.disconnect(); io.disconnect(); disposeObj(obj); renderer.dispose(); el.removeChild(renderer.domElement); }
     };
