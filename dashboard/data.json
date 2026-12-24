@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-24",
   "site": {
-    "url": "https://cadalogue.cadalogue.workers.dev/",
+    "url": "https://cadalogue.co.uk/",
     "repo": "dan-nehushtan/cadalogue-site",
     "privateRepo": "dan-nehushtan/CADalogue"
   },
@@ -11,14 +11,14 @@
     "shareUrl": "https://cloud.umami.is/share/Y22Uf6T8cSbXtHHv"
   },
   "domain": {
-    "chosen": "",
-    "checked": "2026-12-20",
+    "chosen": "cadalogue.co.uk",
+    "checked": "2026-12-24",
     "candidates": [
       {
         "name": "cadalogue.co.uk",
-        "status": "available",
-        "price": "≈ £6–10 / yr",
-        "note": "Cheapest. Trusted in the UK. Recommended to start."
+        "status": "owned",
+        "price": "Cloudflare, renews yearly",
+        "note": "Bought and connected on 24 Dec 2026."
       },
       {
         "name": "cadalogue.ai",
@@ -227,6 +227,10 @@
         {
           "t": "Submit sitemap-topics.xml in Search Console",
           "done": false
+        },
+        {
+          "t": "Add the new domain to Search Console + change of address",
+          "done": false
         }
       ]
     },
@@ -235,15 +239,15 @@
       "items": [
         {
           "t": "Choose and buy a domain",
-          "done": false
+          "done": true
         },
         {
           "t": "Add the domain to the Worker in Cloudflare (DNS + HTTPS automatic)",
-          "done": false
+          "done": true
         },
         {
           "t": "Switch the site to the domain (tools/set_site_url.py)",
-          "done": false
+          "done": true
         }
       ]
     },

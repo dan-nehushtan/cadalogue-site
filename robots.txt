@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cadalogue.cadalogue.workers.dev/sitemap.xml
-Sitemap: https://cadalogue.cadalogue.workers.dev/sitemap-topics.xml
+Sitemap: https://cadalogue.co.uk/sitemap.xml
+Sitemap: https://cadalogue.co.uk/sitemap-topics.xml

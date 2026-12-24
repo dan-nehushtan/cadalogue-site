@@ -8,9 +8,9 @@
 
 Search **Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab** at once. Every model gets a 3D preview and filters built for 3D printing.
 
-**[Open CADalogue →](https://cadalogue.cadalogue.workers.dev/)**
+**[Open CADalogue →](https://cadalogue.co.uk/)**
 
-[![Live site](https://img.shields.io/badge/live-open%20the%20site-ff3d7f?style=for-the-badge)](https://cadalogue.cadalogue.workers.dev/)
+[![Live site](https://img.shields.io/badge/live-open%20the%20site-ff3d7f?style=for-the-badge)](https://cadalogue.co.uk/)
 [![GitHub stars](https://img.shields.io/github/stars/dan-nehushtan/cadalogue-site?style=for-the-badge&color=ffb703&label=stars)](https://github.com/dan-nehushtan/cadalogue-site/stargazers)
 [![Discussions](https://img.shields.io/github/discussions/dan-nehushtan/cadalogue-site?style=for-the-badge&color=7b61ff)](https://github.com/dan-nehushtan/cadalogue-site/discussions)
 
