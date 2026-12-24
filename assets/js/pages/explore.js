@@ -113,57 +113,79 @@
   }
 
 
-  /* ---------- live results (Sketchfab's open search API: real models, click goes to the source) ---------- */
-  const LIVE = { key: null, items: [], next: null, ctrl: null, cache: new Map(), timer: null };
+  /* ---------- live results: real models from the libraries, click goes to the source ----------
+     /api/search (the Cloudflare Worker) merges every library we have keys for. Where there is no
+     Worker (GitHub Pages copy, local preview) it falls back to Sketchfab's open API directly. */
+  const LIVE = { key: null, items: [], page: 1, more: false, names: [], ctrl: null, cache: new Map(), timer: null, api: true };
   const liveEl = U.qs('#live');
-  const sf = C.source('sketchfab');
   function liveQuery() {
     if (S.q) return S.q;
     return S.cat.length === 1 ? C.category(S.cat[0]).name : '';
   }
+  const money = p => new Intl.NumberFormat('en-GB', { style: 'currency', currency: p.currency || 'GBP', maximumFractionDigits: 2 }).format(p.amount);
   function liveCard(m, i) {
-    const imgs = (m.thumbnails && m.thumbnails.images || []).slice().sort((a, b) => a.width - b.width);
-    const img = imgs.find(x => x.width >= 640) || imgs[imgs.length - 1];
-    const by = m.user && (m.user.displayName || m.user.username) || 'unknown';
-    const lic = m.license && m.license.label ? m.license.label : '';
-    return `<article class="card live-card reveal in" style="--c:hsl(${sf.hue} 80% 60%);--d:${Math.min(i, 8) * 0.04}s">
-      <div class="card-media">${img ? `<img src="${U.esc(img.url)}" alt="${U.esc(m.name)}" loading="lazy" class="loaded">` : ''}</div>
-      <div class="card-top"><span class="price-pill free">FREE</span></div>
+    const src = C.source(m.source) || { name: m.source, hue: 200, mono: '?' };
+    return `<article class="card live-card reveal in" style="--c:hsl(${src.hue} 80% 60%);--d:${Math.min(i, 8) * 0.04}s">
+      <div class="card-media">${m.thumb ? `<img src="${U.esc(m.thumb)}" alt="${U.esc(m.name)}" loading="lazy" class="loaded" referrerpolicy="no-referrer">` : ''}</div>
+      <div class="card-top">${m.price ? `<span class="price-pill">${U.esc(money(m.price))}</span>` : '<span class="price-pill free">FREE</span>'}</div>
       <div class="card-body">
-        <div class="card-meta"><span class="src-badge">${U.srcMono(sf)}Sketchfab</span>${lic ? `<span class="lic">${U.esc(lic)}</span>` : ''}</div>
+        <div class="card-meta"><span class="src-badge">${U.srcMono(src)}${U.esc(src.name)}</span>${m.license ? `<span class="lic">${U.esc(m.license)}</span>` : ''}</div>
         <h3>${U.esc(m.name)}</h3>
-        <div class="card-meta"><span>@${U.esc(by)}</span><span class="stats-inline"><span>${U.ICONS.heart}${U.fmt(m.likeCount || 0)}</span><span class="out-hint">Open ${U.ICONS.out}</span></span></div>
+        <div class="card-meta"><span>${m.creator ? '@' + U.esc(m.creator) : ''}</span><span class="stats-inline"><span>${U.ICONS.heart}${U.fmt(m.likes || 0)}</span><span class="out-hint">Open ${U.ICONS.out}</span></span></div>
       </div>
-      <a class="card-link" href="${U.esc(m.viewerUrl)}" target="_blank" rel="noopener" data-live="1" aria-label="${U.esc(m.name)} on Sketchfab (opens in a new tab)"></a>
+      <a class="card-link" href="${U.esc(m.url)}" target="_blank" rel="noopener" data-live="${U.esc(m.source)}" aria-label="${U.esc(m.name)} on ${U.esc(src.name)} (opens in a new tab)"></a>
     </article>`;
   }
   function paintLive(state) {
     const q = LIVE.key;
+    const names = LIVE.names.length ? LIVE.names.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'the libraries';
     const head = `<div class="live-head"><div><span class="live-dot"></span><h3>Real models for “${U.esc(q)}”</h3>
-      <p>Live from Sketchfab: downloadable models, straight from the source. Click one to open it there. More libraries are coming as they open access.</p></div></div>`;
+      <p>Live from ${U.esc(names)}, straight from the source. Click one to open it there. More libraries are being added.</p></div></div>`;
     if (state === 'loading') { liveEl.innerHTML = head + `<div class="grid live-grid">${'<div class="card live-skel"><div class="card-media"><div class="skeleton"></div></div><div class="card-body"><div class="skeleton" style="height:14px;border-radius:6px"></div></div></div>'.repeat(4)}</div>`; return; }
     if (state === 'error') { liveEl.innerHTML = head + `<p class="muted live-msg">Live results couldn't load just now. The library links above still search everything.</p>`; return; }
-    if (!LIVE.items.length) { liveEl.innerHTML = head + `<p class="muted live-msg">No downloadable Sketchfab models for this search. Try the library links above.</p>`; return; }
+    if (!LIVE.items.length) { liveEl.innerHTML = head + `<p class="muted live-msg">No live results for this search. Try the library links above.</p>`; return; }
     liveEl.innerHTML = head + `<div class="grid live-grid">${LIVE.items.map(liveCard).join('')}</div>` +
-      (LIVE.next ? `<div class="center" style="margin-top:18px"><button class="btn btn-ghost btn-sm" id="live-more">More from Sketchfab</button></div>` : '');
+      (LIVE.more ? `<div class="center" style="margin-top:18px"><button class="btn btn-ghost btn-sm" id="live-more">More results</button></div>` : '');
     U.hydrate(liveEl);
-    const more = U.qs('#live-more'); if (more) more.addEventListener('click', () => loadLive(LIVE.next, true));
-    U.qsa('#live a[data-live]').forEach(a => a.addEventListener('click', () => U.track('outbound_source', { source: 'sketchfab', from: 'live', q: q.toLowerCase().slice(0, 60) })));
+    const more = U.qs('#live-more'); if (more) more.addEventListener('click', () => { more.disabled = true; more.textContent = 'Loading…'; loadLive(LIVE.page + 1, true); });
+    U.qsa('#live a[data-live]').forEach(a => a.addEventListener('click', () => U.track('outbound_source', { source: a.dataset.live, from: 'live', q: q.toLowerCase().slice(0, 60) })));
   }
-  async function loadLive(url, append) {
+  // Sketchfab directly (no Worker available): same shape as /api/search.
+  async function sketchfabDirect(q, page, signal) {
+    const r = await fetch(`https://api.sketchfab.com/v3/search?type=models&downloadable=true&count=12&cursor=${(page - 1) * 12}&q=${encodeURIComponent(q)}`, { signal });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const results = (d.results || []).map(m => {
+      const imgs = (m.thumbnails && m.thumbnails.images || []).slice().sort((a, b) => a.width - b.width);
+      const img = imgs.find(x => x.width >= 640) || imgs[imgs.length - 1];
+      return { source: 'sketchfab', name: m.name, url: m.viewerUrl, thumb: img ? img.url : '', creator: m.user && (m.user.displayName || m.user.username) || '', likes: m.likeCount || 0, license: m.license && m.license.label || '', price: null };
+    });
+    return { more: !!d.next, sources: { sketchfab: { ok: true } }, results };
+  }
+  async function fetchLive(q, page, signal) {
+    if (LIVE.api) {
+      try {
+        const r = await fetch(`/api/search?q=${encodeURIComponent(q)}&page=${page}`, { signal });
+        if (r.ok && (r.headers.get('content-type') || '').includes('json')) return await r.json();
+        if (r.status === 404 || !(r.headers.get('content-type') || '').includes('json')) LIVE.api = false; // no Worker here
+      } catch (e) { if (e.name === 'AbortError') throw e; }
+    }
+    return sketchfabDirect(q, page, signal);
+  }
+  async function loadLive(page, append) {
     if (LIVE.ctrl) LIVE.ctrl.abort();
     const ctrl = LIVE.ctrl = new AbortController();
+    const q = LIVE.key, key = q.toLowerCase() + '|' + page;
     if (!append) paintLive('loading');
     try {
-      let data = LIVE.cache.get(url);
-      if (!data) {
-        const r = await fetch(url, { signal: ctrl.signal });
-        if (!r.ok) throw new Error(r.status);
-        data = await r.json(); LIVE.cache.set(url, data);
-      }
+      let data = LIVE.cache.get(key);
+      if (!data) { data = await fetchLive(q, page, ctrl.signal); LIVE.cache.set(key, data); }
       if (ctrl !== LIVE.ctrl) return;
-      LIVE.items = append ? LIVE.items.concat(data.results || []) : (data.results || []);
-      LIVE.next = data.next || null;
+      const seen = new Set(append ? LIVE.items.map(m => m.url) : []);
+      const fresh = (data.results || []).filter(m => !seen.has(m.url) && seen.add(m.url));
+      LIVE.items = append ? LIVE.items.concat(fresh) : fresh;
+      LIVE.page = page; LIVE.more = !!data.more;
+      LIVE.names = Object.entries(data.sources || {}).filter(([, s]) => s.ok).map(([id]) => (C.source(id) || { name: id }).name);
       paintLive();
     } catch (e) { if (e.name !== 'AbortError') paintLive('error'); }
   }
@@ -174,7 +196,7 @@
     if (q === LIVE.key) return;
     LIVE.key = q; clearTimeout(LIVE.timer);
     paintLive('loading');
-    LIVE.timer = setTimeout(() => loadLive('https://api.sketchfab.com/v3/search?type=models&downloadable=true&count=12&q=' + encodeURIComponent(q)), 350);
+    LIVE.timer = setTimeout(() => loadLive(1), 350);
   }
 
   /* ---------- wire up ---------- */
