@@ -15,7 +15,8 @@
     umamiWebsiteId: '59e14e26-829e-46c8-9ca5-0bad2254e75f',
     umamiSrc: 'https://cloud.umami.is/script.js'
   };
-  if (CONFIG.umamiWebsiteId && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') {
+  // not in local previews, and not inside the dashboard's preview frame (it would count as a visit)
+  if (CONFIG.umamiWebsiteId && window.self === window.top && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') {
     const sc = document.createElement('script');
     sc.defer = true; sc.src = CONFIG.umamiSrc; sc.dataset.websiteId = CONFIG.umamiWebsiteId;
     sc.onload = () => pending.splice(0).forEach(e => track(e[0], e[1]));
