@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "site": {
     "url": "https://cadalogue.cadalogue.workers.dev/",
     "repo": "dan-nehushtan/cadalogue-site",
@@ -164,11 +164,15 @@
         },
         {
           "t": "Verify the site in Google Search Console",
-          "done": false
+          "done": true
         },
         {
           "t": "Submit sitemap.xml in Search Console",
-          "done": false
+          "done": true
+        },
+        {
+          "t": "Homepage indexed on Google (24 Dec)",
+          "done": true
         }
       ]
     },
@@ -180,7 +184,7 @@
           "done": false
         },
         {
-          "t": "Point DNS at GitHub Pages + enforce HTTPS",
+          "t": "Add the domain to the Worker in Cloudflare (DNS + HTTPS automatic)",
           "done": false
         },
         {
