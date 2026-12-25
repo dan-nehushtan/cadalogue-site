@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "site": {
     "url": "https://cadalogue.co.uk/",
     "repo": "dan-nehushtan/cadalogue-site"
@@ -64,13 +64,13 @@
       "src": "../media/cadalogue-reel.mp4",
       "poster": "../media/reel-poster.jpg",
       "format": "1080×1920 · 24 s · no audio (add a trending sound in-app)",
-      "status": "Ready to post",
+      "status": "Don’t post: shows filters and models the site no longer has",
       "posted": {
         "Instagram": false,
         "TikTok": false,
         "YouTube Shorts": false
       },
-      "caption": "Stop opening 8 tabs to find ONE STL 😤\n\nType once, search them all: Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab, from one page. 3D previews and filters that actually matter: free, no supports, print time, STL / 3MF / STEP.\n\n👀 Coming soon\n🧑‍🎨 Creators: upload once, get found everywhere\n🤖 Can't find it? Describe it and AI designs it\n\nFree. No sign-up. Link in bio 🔗\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #stl #bambulab #cadalogue"
+      "caption": "[OUT OF DATE: don’t post with Reel 1] Stop opening 8 tabs to find ONE STL 😤\n\nType once, search them all: Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab, from one page. 3D previews and filters that actually matter: free, no supports, print time, STL / 3MF / STEP.\n\n👀 Coming soon\n🧑‍🎨 Creators: upload once, get found everywhere\n🤖 Can't find it? Describe it and AI designs it\n\nFree. No sign-up. Link in bio 🔗\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #stl #bambulab #cadalogue"
     },
     {
       "type": "video",
@@ -84,7 +84,7 @@
         "TikTok": false,
         "YouTube Shorts": false
       },
-      "caption": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nTry it on our preview models: free, no sign-up. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "caption": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nTry it on our preview models: free, no sign-up. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue\n\n(Shown with a demo shape. Your own files are coming next.)"
     },
     {
       "type": "video",
@@ -98,7 +98,7 @@
         "TikTok": false,
         "YouTube Shorts": false
       },
-      "caption": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "caption": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\n(Shown with a demo shape. Your own files are coming next.)\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
     },
     {
       "type": "video",
@@ -112,7 +112,7 @@
         "TikTok": false,
         "YouTube Shorts": false
       },
-      "caption": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "caption": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\n(Shown with a demo shape. Your own files are coming next.)\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
     },
     {
       "type": "image",
@@ -199,8 +199,8 @@
           "done": true
         },
         {
-          "t": "Replace sample entries with real listings (indexer)",
-          "done": false
+          "t": "Replace sample entries with real models (live from 3 libraries)",
+          "done": true
         }
       ]
     },
@@ -355,7 +355,7 @@
     {
       "post": "1 · Launch reel (ready: cadalogue-reel.mp4)",
       "platform": "Instagram",
-      "text": "Stop opening 8 tabs to find ONE STL 😤\n\nType once, search them all: Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab, from one page. 3D previews and filters that actually matter: free, no supports, print time, STL / 3MF / STEP.\n\n👀 Coming soon\n🧑‍🎨 Creators: upload once, get found everywhere\n🤖 Can't find it? Describe it and AI designs it\n\nFree. No sign-up. Link in bio 🔗\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #stl #bambulab #cadalogue"
+      "text": "[OUT OF DATE: don’t post with Reel 1] Stop opening 8 tabs to find ONE STL 😤\n\nType once, search them all: Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab, from one page. 3D previews and filters that actually matter: free, no supports, print time, STL / 3MF / STEP.\n\n👀 Coming soon\n🧑‍🎨 Creators: upload once, get found everywhere\n🤖 Can't find it? Describe it and AI designs it\n\nFree. No sign-up. Link in bio 🔗\nWhat should we add next? 👇\n\n#3dprinting #3dprinter #stl #bambulab #cadalogue"
     },
     {
       "post": "1 · Launch reel (ready: cadalogue-reel.mp4)",
@@ -385,7 +385,7 @@
     {
       "post": "4 · Using CADalogue (full walkthrough) (ready: reel-2-walkthrough.mp4)",
       "platform": "Instagram",
-      "text": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nTry it on our preview models: free, no sign-up. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "text": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nTry it on our preview models: free, no sign-up. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue\n\n(Shown with a demo shape. Your own files are coming next.)"
     },
     {
       "post": "4 · Using CADalogue (full walkthrough) (ready: reel-2-walkthrough.mp4)",
@@ -395,17 +395,17 @@
     {
       "post": "5 · Will it fit? (ready: reel-3-will-it-fit.mp4)",
       "platform": "Instagram",
-      "text": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "text": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\n(Shown with a demo shape. Your own files are coming next.)\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
     },
     {
       "post": "5 · Will it fit? (ready: reel-3-will-it-fit.mp4)",
       "platform": "TikTok",
-      "text": "Too big for the A1 mini, fits the P1S ✅ Is your printer on the list? 👇 #3dprinting #bambulab #a1mini #p1s #3dprinter"
+      "text": "Too big for the A1 mini, fits the P1S ✅ Is your printer on the list? 👇 #3dprinting #bambulab #a1mini #p1s #3dprinter\n\n(Shown with a demo shape. Your own files are coming next.)"
     },
     {
       "post": "6 · Drag the print (ready: reel-4-print-slider.mp4)",
       "platform": "Instagram",
-      "text": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "text": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\n(Shown with a demo shape. Your own files are coming next.)\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
     },
     {
       "post": "6 · Drag the print (ready: reel-4-print-slider.mp4)",

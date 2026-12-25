@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Model · CADalogue</title>
+  <title>3D print viewer: see a model in your printer · CADalogue</title>
   <meta name="theme-color" content="#07080d">
-  <meta name="description" content="3D model preview, print settings and where to download it.">
+  <meta name="description" content="Spin a demo model, place it inside your own 3D printer to scale, and drag through the print layer by layer.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CADalogue">
-  <meta property="og:title" content="Model · CADalogue">
-  <meta property="og:description" content="3D model preview, print settings and where to download it.">
+  <meta property="og:title" content="3D print viewer: see a model in your printer · CADalogue">
+  <meta property="og:description" content="Spin a demo model, place it inside your own 3D printer to scale, and drag through the print layer by layer.">
   <meta property="og:image" content="https://cadalogue.co.uk/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -69,20 +69,13 @@
       <div class="model-info" id="info"></div>
     </div>
 
-    <div class="tabs" id="tabs" role="tablist">
-      <button class="on" data-tab="print" role="tab">Print settings</button>
-      <button data-tab="details" role="tab">Details &amp; licence</button>
-      <button data-tab="sources" role="tab">Find similar</button>
-      <span class="ink"></span>
-    </div>
-    <div class="tab-panel on" id="tab-print"></div>
-    <div class="tab-panel" id="tab-details"></div>
-    <div class="tab-panel" id="tab-sources"></div>
-
-    <section class="section" style="padding:80px 0 0">
-      <div class="section-head">
-        <div><span class="eyebrow reveal">More like this</span><h2 class="reveal" id="related-title">Related models</h2></div>
-      </div>
+    <section class="section" id="real-section" style="padding:64px 0 0">
+      <div class="section-head"><div><span class="eyebrow reveal">Ready to print</span><h2 class="reveal" id="real-title">Real models</h2></div>
+        <a class="link-arrow reveal" id="real-more" href="explore.html">See more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+      <div class="grid" id="real"></div>
+    </section>
+    <section class="section" style="padding:64px 0 0">
+      <div class="section-head"><div><span class="eyebrow reveal">3D viewer</span><h2 class="reveal">Try another shape</h2></div></div>
       <div class="rail" id="related"></div>
     </section>
   </div>

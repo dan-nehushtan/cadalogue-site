@@ -15,17 +15,37 @@
     umamiWebsiteId: '59e14e26-829e-46c8-9ca5-0bad2254e75f',
     umamiSrc: 'https://cloud.umami.is/script.js'
   };
-  // not in local previews or preview frames (they would count as visits)
-  if (CONFIG.umamiWebsiteId && window.self === window.top && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') {
+  /* Count people, not bots: a visit is only sent after a real touch, click, key, wheel or mouse move.
+     Scanners load the page and leave without any of those. Once someone has done it, their other pages
+     in the same tab count straight away. Not in local previews or frames. */
+  let human = false;
+  const HUMAN = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
+  if (CONFIG.umamiWebsiteId && !navigator.webdriver && window.self === window.top && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') {
+    let ready = false, counted = false;
+    const send = () => {
+      if (!ready || !human || counted) return;
+      counted = true;
+      try { window.umami.track(); } catch (e) { /* blocked */ }
+      pending.splice(0).forEach(e => track(e[0], e[1]));
+    };
+    const onHuman = e => {
+      if (e && !e.isTrusted) return;
+      human = true;
+      HUMAN.forEach(t => removeEventListener(t, onHuman, true));
+      try { sessionStorage.setItem('cad-human', '1'); } catch (err) { /* storage unavailable */ }
+      send();
+    };
+    try { human = sessionStorage.getItem('cad-human') === '1'; } catch (e) { /* storage unavailable */ }
+    if (!human) HUMAN.forEach(t => addEventListener(t, onHuman, { capture: true, passive: true }));
     const sc = document.createElement('script');
-    sc.defer = true; sc.src = CONFIG.umamiSrc; sc.dataset.websiteId = CONFIG.umamiWebsiteId;
-    sc.onload = () => pending.splice(0).forEach(e => track(e[0], e[1]));
+    sc.defer = true; sc.src = CONFIG.umamiSrc; sc.dataset.websiteId = CONFIG.umamiWebsiteId; sc.dataset.autoTrack = 'false';
+    sc.onload = () => { ready = !!window.umami; send(); };
     document.head.appendChild(sc);
   }
   const pending = [];
   /** Send a custom analytics event (no-op until analytics is configured). */
   function track(name, data) {
-    try { if (window.umami) window.umami.track(name, data); else if (CONFIG.umamiWebsiteId) pending.push([name, data]); } catch (e) { /* ignore */ }
+    try { if (window.umami && human) window.umami.track(name, data); else if (CONFIG.umamiWebsiteId) pending.push([name, data]); } catch (e) { /* ignore */ }
   }
 
   const s = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra || ''}>${d}</svg>`;
@@ -87,20 +107,30 @@
   document.documentElement.dataset.theme = initialTheme;
   function toggleTheme() { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; store.set('cad-theme', t); applyTheme(t); }
 
-  /* ---------- saved ---------- */
-  let saved = store.get('cad-saved', []).filter(id => C.model(id));
-  const isSaved = id => saved.includes(id);
-  function toggleSave(id) {
-    const on = !isSaved(id);
-    track(on ? 'save' : 'unsave', { model: id });
-    saved = on ? [id].concat(saved) : saved.filter(x => x !== id);
-    store.set('cad-saved', saved);
+  /* ---------- saved: real models, kept only in this browser ---------- */
+  let saved = store.get('cad-shelf', []).filter(x => x && /^https:\/\//.test(x.url));
+  const isSaved = url => saved.some(x => x.url === url);
+  /** The model shown on a live card, read back from the page. */
+  function cardItem(btn) {
+    const card = btn.closest('.card'), link = qs('.card-link', card), img = qs('.card-media img', card), price = qs('.price-pill:not(.free)', card);
+    return { url: link.href, name: qs('h3', card).textContent, source: link.dataset.source, thumb: img ? img.src : '', price: price ? price.textContent : '' };
+  }
+  function toggleSave(url, item) {
+    const on = !isSaved(url);
+    if (on && !item) return false;
+    track(on ? 'save' : 'unsave', { source: (item || saved.find(x => x.url === url)).source });
+    saved = on ? [item].concat(saved).slice(0, 200) : saved.filter(x => x.url !== url);
+    store.set('cad-shelf', saved);
     updateBadge(true);
     toast(on ? 'Saved to your shelf' : 'Removed from your shelf', on ? 'heart' : 'x');
-    qsa(`[data-save="${id}"]`).forEach(b => b.classList.toggle('on', on));
+    qsa('[data-save]').forEach(b => { if (b.dataset.save === url) b.classList.toggle('on', on); });
     renderDrawer();
     return on;
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-save]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); toggleSave(b.dataset.save, cardItem(b));
+  });
   function updateBadge(pop) {
     const b = qs('#saved-badge'); if (!b) return;
     b.textContent = saved.length; b.classList.toggle('on', saved.length > 0);
@@ -115,50 +145,83 @@
     setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 2200);
   }
 
-  /* ---------- search ---------- */
-  function score(m, q) {
-    const terms = (q || '').toLowerCase().split(/\s+/).filter(Boolean);
-    if (!terms.length) return 1;
-    const title = m.title.toLowerCase();
-    const hay = [m.title, m.tags.join(' '), C.category(m.cat).name, m.creator, C.source(m.source).name, m.desc, m.material, m.formats.join(' ')].join(' ').toLowerCase();
-    let sc = 0;
-    for (const t of terms) {
-      if (title.split(/[^a-z0-9]+/).some(w => w.startsWith(t))) sc += 4;
-      else if (title.includes(t)) sc += 3;
-      else if (m.tags.some(tag => tag.includes(t))) sc += 2;
-      else if (hay.includes(t)) sc += 1;
-      else return 0;
+  /* ---------- suggestions: topics and categories that match what's typed ---------- */
+  function topics(q, limit) {
+    const terms = (q || '').toLowerCase().replace(/organizer/g, 'organiser').split(/\s+/).filter(Boolean);
+    if (!terms.length) return [];
+    return C.TOPICS.filter(t => { const n = t.name.toLowerCase(); return terms.every(w => n.split(/\s+/).some(x => x.startsWith(w) || (w.length > 3 && w.startsWith(x)))); }).slice(0, limit || 6);
+  }
+
+  /* ---------- live models from the libraries ----------
+     /api/... is the Cloudflare Worker. Where there isn't one (local preview, static copy) fall back
+     to Sketchfab's open API, which gives results in the same shape. */
+  const api = {
+    worker: true,
+    async get(path, signal) {
+      if (!api.worker) return null;
+      try {
+        const r = await fetch(path, { signal }), isJson = (r.headers.get('content-type') || '').includes('json');
+        if (r.ok && isJson) return await r.json();
+        if (!isJson) api.worker = false;
+      } catch (e) { if (e.name === 'AbortError') throw e; }
+      return null;
+    },
+    async search(q, page, signal) {
+      return await api.get(`/api/search?q=${encodeURIComponent(q)}&page=${page || 1}`, signal) || api.sketchfab(q, page || 1, signal);
+    },
+    /** Today's picks: { topic, topicItems, picks } */
+    async featured() {
+      const d = await api.get('/api/featured');
+      if (d && d.picks && d.picks.length) return d;
+      const t = C.topic('planter'), r = (await api.search(t.q, 1)).results;
+      return { topic: t, topicItems: r.slice(0, 8), picks: r.slice(8, 20) };
+    },
+    async sketchfab(q, page, signal) {
+      const r = await fetch(`https://api.sketchfab.com/v3/search?type=models&downloadable=true&count=12&cursor=${(page - 1) * 12}&q=${encodeURIComponent(q)}`, { signal });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      const results = (d.results || []).map(m => {
+        const imgs = (m.thumbnails && m.thumbnails.images || []).slice().sort((a, b) => a.width - b.width);
+        const img = imgs.find(x => x.width >= 640) || imgs[imgs.length - 1];
+        return { source: 'sketchfab', name: m.name, url: m.viewerUrl, thumb: img ? img.url : '', creator: m.user && (m.user.displayName || m.user.username) || '', likes: m.likeCount || 0, license: m.license && m.license.label || '', price: null };
+      });
+      return { more: !!d.next, sources: { sketchfab: { ok: true } }, results };
     }
-    return sc + m.trend / 1000;
+  };
+  const money = p => { try { return new Intl.NumberFormat('en-GB', { style: 'currency', currency: p.currency || 'GBP', maximumFractionDigits: 2 }).format(p.amount); } catch (e) { return 'Paid'; } };
+  /** A real model: links to its page on the library it came from. from = where it was shown (analytics). */
+  function liveCard(m, i, from) {
+    const src = C.source(m.source) || { name: m.source, hue: 200, mono: '?' };
+    return `<article class="card live-card reveal" style="--c:hsl(${src.hue} 80% 60%);--d:${Math.min(i || 0, 8) * 0.04}s">
+      <div class="card-media">${m.thumb ? `<img src="${esc(m.thumb)}" alt="${esc(m.name)}" loading="lazy" decoding="async" class="loaded" referrerpolicy="no-referrer">` : ''}</div>
+      <div class="card-top">${m.price ? `<span class="price-pill">${esc(money(m.price))}</span>` : '<span class="price-pill free">FREE</span>'}
+        <button class="save-btn ${isSaved(m.url) ? 'on' : ''}" data-save="${esc(m.url)}" aria-label="Save ${esc(m.name)}">${ICONS.heart}</button></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="src-badge">${srcMono(src)}${esc(src.name)}</span>${m.license ? `<span class="lic">${esc(m.license)}</span>` : ''}</div>
+        <h3>${esc(m.name)}</h3>
+        <div class="card-meta"><span>${m.creator ? '@' + esc(m.creator) : ''}</span><span class="stats-inline"><span>${ICONS.heart}${fmt(m.likes || 0)}</span><span class="out-hint">Open ${ICONS.out}</span></span></div>
+      </div>
+      <a class="card-link" href="${esc(m.url)}" target="_blank" rel="noopener" data-source="${esc(m.source)}" data-from="${esc(from || '')}" aria-label="${esc(m.name)} on ${esc(src.name)} (opens in a new tab)"></a>
+    </article>`;
   }
-  function search(q, limit) {
-    return C.MODELS.map(m => [m, score(m, q)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, limit || 999).map(x => x[0]);
-  }
+  const skeletons = n => '<div class="card live-skel"><div class="card-media"><div class="skeleton"></div></div><div class="card-body"><div class="skeleton" style="height:14px;border-radius:6px"></div></div></div>'.repeat(n);
 
   /* ---------- cards ---------- */
   function srcMono(src, cls) { return `<span class="src-mono ${cls || ''}" style="--h:${src.hue}" title="${esc(src.name)}">${src.mono}</span>`; }
-  function cardHTML(m, i) {
-    const src = C.source(m.source);
-    return `<article class="card reveal" style="--c:${m.color};--d:${Math.min(i || 0, 8) * 0.05}s" data-id="${m.id}">
-      <div class="card-media"><div class="skeleton"></div><img alt="3D preview of ${esc(m.title)}" data-thumb="${m.id}"></div>
-      <div class="card-top">
-        <span class="price-pill ${m.price ? '' : 'free'}">${m.price ? '£' + m.price.toFixed(2) : 'FREE'}</span>
-        <button class="save-btn ${isSaved(m.id) ? 'on' : ''}" data-save="${m.id}" aria-label="Save ${esc(m.title)}">${ICONS.heart}</button>
-      </div>
-      <div class="card-body">
-        <div class="card-meta"><span class="src-badge">${srcMono(src)}${esc(src.name)}</span><span class="also">${m.alsoOn.map(id => srcMono(C.source(id))).join('')}</span></div>
-        <h3>${esc(m.title)}</h3>
-        <p class="card-desc">${esc(m.desc)}</p>
-        <div class="card-meta"><span>@${esc(m.creator)}</span><span class="stats-inline"><span>${ICONS.download}${fmt(m.downloads)}</span><span>${ICONS.heart}${fmt(m.likes)}</span></span></div>
-      </div>
-      <a class="card-link" href="model.html?id=${m.id}" aria-label="${esc(m.title)}"></a>
+  /** A demo shape for the 3D viewer: clearly labelled, no creator or stats. */
+  function demoCard(m, i) {
+    return `<article class="card demo-card reveal" style="--c:${m.color};--d:${Math.min(i || 0, 8) * 0.05}s">
+      <div class="card-media"><div class="skeleton"></div><img alt="Demo shape: ${esc(m.title)}" data-thumb="${m.id}"></div>
+      <div class="card-top"><span class="price-pill">DEMO</span></div>
+      <div class="card-body"><h3>${esc(m.title)}</h3></div>
+      <a class="card-link" href="model.html?id=${m.id}" aria-label="Try ${esc(m.title)} in the 3D viewer"></a>
     </article>`;
   }
   function collCardHTML(c, big, i) {
     return `<a class="coll-card reveal ${big ? 'big' : ''}" href="collections.html?c=${c.id}" style="--h1:${c.hues[0]};--h2:${c.hues[1]};--d:${(i || 0) * 0.08}s">
       <div class="bg"></div>
-      <div class="thumbs">${c.models.slice(0, 3).map(id => `<img data-thumb="${id}" alt="">`).join('')}</div>
-      <span class="count">${c.models.length} models</span>
+      <div class="thumbs">${c.art.map(id => `<img data-thumb="${id}" alt="">`).join('')}</div>
+      <span class="count">${c.topics.length} topics</span>
       <h3>${esc(c.title)}</h3><p>${esc(c.blurb)}</p>
     </a>`;
   }
@@ -199,8 +262,7 @@
     qsa('img[data-thumb]:not([data-hyd])', root).forEach(img => { img.dataset.hyd = 1; thumbIO ? thumbIO.observe(img) : loadThumb(img); });
     qsa('.card:not([data-hyd])', root).forEach(card => {
       card.dataset.hyd = 1;
-      const save = qs('.save-btn', card);
-      if (save) save.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggleSave(save.dataset.save); });
+      const save = qs('.save-btn', card); if (save) save.classList.toggle('on', isSaved(save.dataset.save));
       if (matchMedia('(hover: hover)').matches) {
         card.addEventListener('pointermove', e => {
           const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -271,18 +333,18 @@
       <footer class="site-footer"><div class="wrap">
         <div class="footer-grid">
           <div><a class="logo" href="index.html"><span class="logo-mark">${LOGO}</span><span>CAD<b>alogue</b></span></a>
-            <p style="max-width:320px;margin-top:14px">Every printable CAD model on the internet, in one fast, beautiful catalogue. Made for people who print.</p>
+            <p style="max-width:320px;margin-top:14px">One place to search the big 3D model libraries. Made for people who print.</p>
             <div class="social-row"><a href="${CONFIG.instagram}" target="_blank" rel="noopener" aria-label="CADalogue on Instagram" data-social="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="${CONFIG.tiktok}" target="_blank" rel="noopener" aria-label="CADalogue on TikTok" data-social="tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="about.html#contact" aria-label="Contact CADalogue" data-social="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a></div></div>
-          <div><h4>Browse</h4><a href="explore.html">All models</a><a href="explore.html?sort=new">Newest</a><a href="explore.html?price=free">Free only</a><a href="collections.html">Collections</a></div>
+          <div><h4>Browse</h4><a href="explore.html">Explore models</a><a href="s/">Popular topics</a><a href="collections.html">Collections</a><a href="model.html">Try the 3D viewer</a></div>
           <div><h4>Categories</h4>${C.CATEGORIES.slice(0, 5).map(c => `<a href="explore.html?cat=${c.id}">${c.name}</a>`).join('')}</div>
           <div><h4>CADalogue</h4><a href="sources.html">Sources</a><a href="about.html">About &amp; roadmap</a><a href="about.html#contact">Contact</a><a href="about.html#creators">For creators</a><a href="privacy.html">Privacy</a></div>
         </div>
         <div class="footer-bottom"><span>© ${new Date().getFullYear()} CADalogue. Models belong to their creators and stay on their original platforms.</span>
-          <span class="demo-note">Preview build: sample catalogue, live source links</span></div>
+          <span class="demo-note">Live results from Sketchfab, Thingiverse and MyMiniFactory</span></div>
       </div></footer>
       <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search">
         <div class="palette-box">
-          <div class="palette-input">${ICONS.search}<input id="palette-input" placeholder="Search models, categories, collections…" autocomplete="off"><button class="palette-x" id="palette-x" aria-label="Close search"><kbd>${TOUCH ? 'Close' : 'Esc'}</kbd></button></div>
+          <div class="palette-input">${ICONS.search}<input id="palette-input" placeholder="Search models and topics…" autocomplete="off"><button class="palette-x" id="palette-x" aria-label="Close search"><kbd>${TOUCH ? 'Close' : 'Esc'}</kbd></button></div>
           <div class="palette-list" id="palette-list"></div>
           <div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
         </div>
@@ -325,12 +387,13 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('a'); if (!a || e.defaultPrevented) return;
       const href = a.getAttribute('href');
-      if (!href || href.startsWith('#') || a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      if (!href || href.startsWith('#')) return;
       if (/^https?:/.test(href) && a.host !== location.host) {
-        const src = C.SOURCES.find(x => a.host.endsWith(new URL(x.url).host.replace(/^www\./, '')));
-        track(src ? 'outbound_source' : 'outbound', { host: a.host, source: src ? src.id : undefined, page: document.body.dataset.page });
+        const src = a.dataset.source || (C.SOURCES.find(x => a.host.endsWith(new URL(x.url).host.replace(/^www\./, ''))) || {}).id;
+        track(src ? 'outbound_source' : 'outbound', { host: a.host, source: src, from: a.dataset.from || document.body.dataset.page });
         return;
       }
+      if (a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
       if (LITE) return; // phones: open straight away, no fade
       e.preventDefault(); document.body.classList.add('leaving');
       setTimeout(() => { location.href = a.href; }, 220);
@@ -358,11 +421,10 @@
       body.innerHTML = `<div class="drawer-empty">${ICONS.heart}<p>Nothing saved yet.<br>Tap the heart on any model to keep it here.</p><a class="btn btn-ghost btn-sm" href="explore.html">Explore models</a></div>`;
       return;
     }
-    body.innerHTML = saved.map((id, i) => { const m = C.model(id); return `<a class="drawer-item" href="model.html?id=${id}" style="animation-delay:${i * 0.04}s">
-      <img data-thumb="${id}" alt=""><div><div class="t">${esc(m.title)}</div><div class="s">${esc(C.source(m.source).name)} · ${m.price ? '£' + m.price.toFixed(2) : 'Free'}</div></div>
-      <button data-unsave="${id}" aria-label="Remove">${ICONS.trash}</button></a>`; }).join('');
+    body.innerHTML = saved.map((x, i) => `<a class="drawer-item" href="${esc(x.url)}" target="_blank" rel="noopener" style="animation-delay:${Math.min(i, 10) * 0.04}s">
+      ${/^https:/.test(x.thumb) ? `<img src="${esc(x.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div><div class="t">${esc(x.name)}</div><div class="s">${esc((C.source(x.source) || { name: '' }).name)} · ${esc(x.price || 'Free')}</div></div>
+      <button data-unsave="${esc(x.url)}" aria-label="Remove">${ICONS.trash}</button></a>`).join('');
     qsa('[data-unsave]', body).forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggleSave(b.dataset.unsave); }));
-    qsa('img[data-thumb]', body).forEach(loadThumb);
   }
 
   /* ---------- command palette ---------- */
@@ -385,20 +447,19 @@
   function renderPalette(q) {
     q = q.trim(); const sections = [];
     if (q) {
-      const ms = search(q, 6);
-      if (ms.length) sections.push(['Models', ms.map(m => ({ thumb: m.id, t: m.title, s: `${C.category(m.cat).name} · ${C.source(m.source).name}`, run: () => go('model.html?id=' + m.id) }))]);
       const ql = q.toLowerCase();
+      sections.push(['Search', [{ icon: 'search', t: `Real models for “${q}”`, s: 'Live from the libraries', k: 'Enter', run: () => go('explore.html?q=' + encodeURIComponent(q)) }]]);
+      const ts = topics(q, 5);
+      if (ts.length) sections.push(['Topics', ts.map(t => ({ icon: 'cube', t: t.name, s: 'Models and a print tip', run: () => go('/s/' + t.slug) }))]);
       const cats = C.CATEGORIES.filter(c => c.name.toLowerCase().includes(ql));
       const cols = C.COLLECTIONS.filter(c => c.title.toLowerCase().includes(ql));
       const more = cats.map(c => ({ icon: c.icon, t: c.name, s: 'Category', run: () => go('explore.html?cat=' + c.id) }))
         .concat(cols.map(c => ({ icon: 'bookmark', t: c.title, s: 'Collection', run: () => go('collections.html?c=' + c.id) })));
       if (more.length) sections.push(['Browse', more]);
-      sections.push(['Search everywhere', [
-        { icon: 'search', t: `All results for “${q}”`, s: 'Catalogue + 8 source libraries', k: 'Enter', run: () => go('explore.html?q=' + encodeURIComponent(q)) }
-      ].concat(C.SOURCES.slice(0, 4).map(src => ({ mono: src, t: `Search ${src.name}`, s: 'Opens in a new tab', run: () => { window.open(C.searchUrl(src, q), '_blank', 'noopener'); closeOverlays(); } })))]);
+      sections.push(['Search on their site', C.SOURCES.slice(0, 4).map(src => ({ mono: src, t: `Search ${src.name}`, s: 'Opens in a new tab', run: () => { window.open(C.searchUrl(src, q), '_blank', 'noopener'); closeOverlays(); } }))]);
     } else {
       sections.push(['Jump to', PAGES.map(p => ({ icon: p.icon, t: p.label, s: '', run: () => go(p.href) }))]);
-      sections.push(['Trending', C.MODELS.slice().sort((a, b) => b.trend - a.trend).slice(0, 4).map(m => ({ thumb: m.id, t: m.title, s: C.source(m.source).name, run: () => go('model.html?id=' + m.id) }))]);
+      sections.push(['Popular topics', ['articulated-animals', 'desk-organiser', 'gears', 'planter'].map(C.topic).map(t => ({ icon: 'cube', t: t.name, s: 'Models and a print tip', run: () => go('/s/' + t.slug) }))]);
       sections.push(['Actions', [{ icon: document.documentElement.dataset.theme === 'light' ? 'moon' : 'sun', t: 'Toggle light / dark', s: '', run: () => { toggleTheme(); renderPalette(''); } },
         { icon: 'heart', t: 'Open your shelf', s: saved.length + ' saved', run: () => { closeOverlays(); openDrawer(); } }]]);
     }
@@ -418,5 +479,5 @@
   }
   function hl() { qsa('.palette-item').forEach(el => el.classList.toggle('hl', +el.dataset.i === palIdx)); const h = qs('.palette-item.hl'); if (h) h.scrollIntoView({ block: 'nearest' }); }
 
-  window.UI = { CONFIG, track, ICONS, esc, fmt, qs, qsa, store, shell, cardHTML, collCardHTML, hydrate, reveal, search, score, toast, toggleSave, isSaved, srcMono, openPalette, closeOverlays, loadThumb, load3D, LITE, TOUCH };
+  window.UI = { CONFIG, track, ICONS, esc, fmt, qs, qsa, store, shell, api, liveCard, demoCard, skeletons, topics, collCardHTML, hydrate, reveal, toast, srcMono, openPalette, closeOverlays, loadThumb, load3D, LITE, TOUCH };
 })();

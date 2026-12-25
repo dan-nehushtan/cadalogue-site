@@ -6,7 +6,7 @@
 
 ### Every CAD model. One search.
 
-Search **Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab** at once. Every model gets a 3D preview and filters built for 3D printing.
+Search **Printables, MakerWorld, Thingiverse, GrabCAD, Thangs, Cults3D, MyMiniFactory and Sketchfab** at once. See live results from several libraries on one page.
 
 **[Open CADalogue →](https://cadalogue.co.uk/)**
 
@@ -26,20 +26,17 @@ CADalogue is the front door to all of them.
 
 ## Features
 
-- **One search, every library.** Results from the catalogue, plus one-click searches on all 8 major sites.
-- **Filters for printing.** Free or paid, no supports needed, print time, difficulty, and file format (STL, 3MF, STEP).
-- **3D preview of every model.** Rotate, zoom, change filament colour, show layer lines, and watch a simulated print.
-- **Compare sources.** See where each model lives, its licence and its formats, side by side.
-- **Collections.** Hand-picked shortlists, from "your first week with a printer" to "game night".
+- **Real models, live.** Thingiverse, MyMiniFactory and Sketchfab in one list, plus one-click searches on the rest.
+- **Compare sources.** See where each model lives, who made it and whether it's free.
+- **Today's picks and 50 topic pages,** each with a print tip.
+- **3D viewer.** Put a demo shape inside your own printer, to scale, and drag through the print layer by layer.
 - **Fast and private.** No account, no tracking cookies. Press `Ctrl K` anywhere to search.
 
 ## Screenshots
 
-| Home | Explore |
+| Home | 3D viewer |
 | --- | --- |
-| <img src="assets/screens/home.jpg" alt="Home page"> | <img src="assets/screens/explore.jpg" alt="Explore with filters"> |
-| **Model page with 3D viewer** | **Collections** |
-| <img src="assets/screens/model.jpg" alt="Model page"> | <img src="assets/screens/collections.jpg" alt="Collections"> |
+| <img src="assets/screens/home.jpg" alt="Home page"> | <img src="assets/screens/model.jpg" alt="3D viewer"> |
 
 ## ⭐ Like it?
 
@@ -56,16 +53,16 @@ If CADalogue saved you a few tabs, **[star this repo](https://github.com/dan-neh
 
 ## Roadmap
 
-- [x] **v0: the front door.** Catalogue UI, filters, 3D previews, collections, cross-library search
-- [ ] **v1: the live index.** Real listings pulled from each platform, de-duplicated across sites
+- [x] **v0: the front door.** Live models from three libraries, topic pages, collections, 3D viewer
+- [ ] **v1: drop in your own file.** Any STL inside your own printer, to scale, without uploading it
 - [ ] **Creators: upload once.** One upload, found by everyone searching every library
 - [ ] **Connect Claude.** Send Claude-made parts to CADalogue, or start from a similar parametric model and tweak it instead of designing from scratch
 - [ ] **v2: print-readiness scores.** Overhang, wall-thickness and bed-fit checks as exact filters
 - [ ] **v3: design → print.** Can't find it? Describe it, and CADalogue designs it for you
 
-## A note on the catalogue
+## A note on the models
 
-This preview uses **sample entries** to show the experience. Their creators, stats and print settings are placeholders. The "Search on …" links are live and open real results on each library. CADalogue never re-hosts files: every click goes back to the creator's original page.
+Titles, pictures, creators and likes come live from each library, and every click goes back to the creator's original page. CADalogue never re-hosts files. Shapes marked **Demo** were drawn by us for the 3D viewer.
 
 ## Run it locally
 

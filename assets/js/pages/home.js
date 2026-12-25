@@ -7,19 +7,20 @@
   const items = C.SOURCES.map(s => `<a class="marquee-item" href="${s.url}" target="_blank" rel="noopener">${U.srcMono(s)}${U.esc(s.name)}</a>`).join('');
   U.qs('#marquee').innerHTML = items + items;
 
-  U.qs('#stat-models').dataset.count = C.MODELS.length;
-
   // categories
-  U.qs('#cat-grid').innerHTML = C.CATEGORIES.map((c, i) => {
-    const n = C.MODELS.filter(m => m.cat === c.id).length;
-    return `<a class="cat-tile reveal" href="explore.html?cat=${c.id}" style="--h:${c.hue};--d:${i * 0.04}s">
-      <span class="ic">${U.ICONS[c.icon]}</span><div><h3>${U.esc(c.name)}</h3><span>${n} picks + live results</span></div></a>`;
-  }).join('');
+  U.qs('#cat-grid').innerHTML = C.CATEGORIES.map((c, i) => `<a class="cat-tile reveal" href="explore.html?cat=${c.id}" style="--h:${c.hue};--d:${i * 0.04}s">
+      <span class="ic">${U.ICONS[c.icon]}</span><div><h3>${U.esc(c.name)}</h3><span>Live results</span></div></a>`).join('');
 
-  // trending rail
-  const trending = C.MODELS.slice().sort((a, b) => b.trend - a.trend).slice(0, 12);
-  U.qs('#trending').innerHTML = trending.map(U.cardHTML).join('');
-  const rail = U.qs('#trending');
+  // today's picks: real models, chosen fresh each day by the Worker (/api/featured)
+  const rail = U.qs('#picks'), fresh = U.qs('#topic-day');
+  rail.innerHTML = U.skeletons(5); fresh.innerHTML = U.skeletons(4);
+  U.api.featured().then(d => {
+    rail.innerHTML = d.picks.map((m, i) => U.liveCard(m, i, 'home-picks')).join('');
+    fresh.innerHTML = d.topicItems.map((m, i) => U.liveCard(m, i, 'home-topic')).join('');
+    U.qs('#topic-day-name').textContent = d.topic.name;
+    const link = U.qs('#topic-day-link'); link.href = '/s/' + d.topic.slug; link.hidden = false;
+    U.hydrate();
+  }).catch(() => { U.qsa('.live-home').forEach(el => { el.hidden = true; }); });
   U.qs('#rail-prev').addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * 0.8, behavior: 'smooth' }));
   U.qs('#rail-next').addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * 0.8, behavior: 'smooth' }));
 
@@ -29,9 +30,6 @@
 
   // collections
   U.qs('#coll-grid').innerHTML = C.COLLECTIONS.slice(0, 4).map((c, i) => U.collCardHTML(c, i === 0, i)).join('');
-
-  // fresh
-  U.qs('#fresh').innerHTML = C.MODELS.slice().sort((a, b) => b.created.localeCompare(a.created)).slice(0, 8).map(U.cardHTML).join('');
 
   U.hydrate();
 
@@ -44,7 +42,7 @@
     D.hero(stage, heroIds.map(C.model), m => {
       const el = U.qs('#hero-model');
       el.style.opacity = 0;
-      setTimeout(() => { el.innerHTML = `<a href="model.html?id=${m.id}">${U.esc(m.title)}</a> <span class="muted">· ${U.esc(C.source(m.source).name)}</span>`; el.style.transition = 'opacity .4s'; el.style.opacity = 1; }, 150);
+      setTimeout(() => { el.innerHTML = `<a href="model.html?id=${m.id}">${U.esc(m.title)}</a> <span class="muted">· demo</span>`; el.style.transition = 'opacity .4s'; el.style.opacity = 1; }, 150);
     });
   }).catch(e => { console.error(e); noStage(); });
   // let the page and its search box appear first, then bring in the 3D
@@ -71,10 +69,9 @@
   function suggest() {
     const q = input.value.trim();
     if (!q) { box.classList.remove('open'); return; }
-    const res = U.search(q, 5); hlIdx = -1;
-    box.innerHTML = res.map(m => `<a href="model.html?id=${m.id}"><img data-thumb="${m.id}" alt=""><div><div class="s-title">${U.esc(m.title)}</div><div class="s-meta">${U.esc(C.category(m.cat).name)} · ${U.esc(C.source(m.source).name)} · ${m.price ? '£' + m.price.toFixed(2) : 'Free'}</div></div></a>`).join('')
-      + `<a class="s-all" href="explore.html?q=${encodeURIComponent(q)}">Search all 8 libraries for “${U.esc(q)}” →</a>`;
-    U.qsa('img[data-thumb]', box).forEach(U.loadThumb);
+    hlIdx = -1;
+    box.innerHTML = `<a class="s-all" href="explore.html?q=${encodeURIComponent(q)}">Find real “${U.esc(q)}” models →</a>`
+      + U.topics(q, 5).map(t => `<a href="/s/${t.slug}"><div><div class="s-title">${U.esc(t.name)}</div><div class="s-meta">Topic · models and a print tip</div></div></a>`).join('');
     box.classList.add('open');
   }
   input.addEventListener('input', suggest);
