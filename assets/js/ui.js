@@ -307,6 +307,7 @@
     { href: 'index.html', label: 'Home', id: 'home', icon: 'home' },
     { href: 'explore.html', label: 'Explore', id: 'explore', icon: 'compass' },
     { href: 'collections.html', label: 'Collections', id: 'collections', icon: 'bookmark' },
+    { href: 'viewer.html', label: 'STL viewer', id: 'viewer', icon: 'cube' },
     { href: 'sources.html', label: 'Sources', id: 'sources', icon: 'globe' },
     { href: 'about.html', label: 'About', id: 'about', icon: 'sparkle' }
   ];
@@ -335,7 +336,7 @@
           <div><a class="logo" href="index.html"><span class="logo-mark">${LOGO}</span><span>CAD<b>alogue</b></span></a>
             <p style="max-width:320px;margin-top:14px">One place to search the big 3D model libraries. Made for people who print.</p>
             <div class="social-row"><a href="${CONFIG.instagram}" target="_blank" rel="noopener" aria-label="CADalogue on Instagram" data-social="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="${CONFIG.tiktok}" target="_blank" rel="noopener" aria-label="CADalogue on TikTok" data-social="tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="about.html#contact" aria-label="Contact CADalogue" data-social="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a></div></div>
-          <div><h4>Browse</h4><a href="explore.html">Explore models</a><a href="s/">Popular topics</a><a href="collections.html">Collections</a><a href="model.html">Try the 3D viewer</a></div>
+          <div><h4>Browse</h4><a href="explore.html">Explore models</a><a href="s/">Popular topics</a><a href="collections.html">Collections</a><a href="viewer.html">STL viewer</a></div>
           <div><h4>Categories</h4>${C.CATEGORIES.slice(0, 5).map(c => `<a href="explore.html?cat=${c.id}">${c.name}</a>`).join('')}</div>
           <div><h4>CADalogue</h4><a href="sources.html">Sources</a><a href="about.html">About &amp; roadmap</a><a href="about.html#contact">Contact</a><a href="about.html#creators">For creators</a><a href="privacy.html">Privacy</a></div>
         </div>

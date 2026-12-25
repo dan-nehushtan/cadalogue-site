@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STL viewer: see if it fits your 3D printer · CADalogue</title>
+  <meta name="theme-color" content="#07080d">
+  <meta name="description" content="Free online STL viewer. Drop in a file to see its real size, check it fits your 3D printer, and drag through the print layer by layer. Nothing is uploaded.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CADalogue">
+  <meta property="og:title" content="STL viewer: see if it fits your 3D printer · CADalogue">
+  <meta property="og:description" content="Free online STL viewer. Drop in a file to see its real size, check it fits your 3D printer, and drag through the print layer by layer. Nothing is uploaded.">
+  <meta property="og:image" content="https://cadalogue.co.uk/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://cadalogue.co.uk/assets/og.png">
+  <link rel="canonical" href="https://cadalogue.co.uk/viewer">
+  <meta property="og:url" content="https://cadalogue.co.uk/viewer">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-512.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('cad-theme'); document.documentElement.dataset.theme = t ? JSON.parse(t) : 'dark'; } catch (e) {}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CADalogue STL viewer","url":"https://cadalogue.co.uk/viewer","description":"Free online STL viewer. Drop in a file to see its real size, check it fits your 3D printer, and drag through the print layer by layer. Nothing is uploaded.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Needs WebGL","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+</head>
+<body data-page="viewer">
+<main id="main">
+  <section class="page-head viewer-head">
+    <div class="wrap">
+      <div class="crumbs reveal"><a href="index.html">Home</a><span>/</span><span>STL viewer</span></div>
+      <h1 class="reveal">Will it fit <span class="grad-text">your printer?</span></h1>
+      <p class="lead reveal">Open an STL file to see its real size inside your own printer, then drag through the print layer by layer. The file stays on your device.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="model-layout own-layout">
+      <div id="viewer-slot"></div>
+      <div class="model-info" id="own-info"></div>
+    </div>
+
+    <section class="section own-help">
+      <div class="section-head"><div><span class="eyebrow reveal">Good to know</span><h2 class="reveal">Questions about STL files</h2></div></div>
+      <div class="own-faq">
+        <div class="reveal"><h3>Is my file uploaded?</h3><p>No. Your browser reads it on your own device and nothing is sent to us or anyone else. Close the page and it’s gone.</p></div>
+        <div class="reveal"><h3>Why is my model tiny or huge?</h3><p>STL files don’t say which unit they use. Most are in millimetres, but some are drawn in inches or metres. Change “File is in” and the size corrects itself.</p></div>
+        <div class="reveal"><h3>It’s too big. What now?</h3><p>Try tipping it onto another side first. If that doesn’t help, shrink it to the size shown and type the same percentage into your slicer.</p></div>
+        <div class="reveal"><h3>Does the fit check cover everything?</h3><p>It compares the model with the printer’s listed build size. Leave a little room for a brim, supports or a skirt, and check your slicer before you print.</p></div>
+        <div class="reveal"><h3>Which files work?</h3><p>STL, both the binary and text kinds. For 3MF, STEP or OBJ, open the file in your slicer or CAD program and export an STL.</p></div>
+        <div class="reveal"><h3>No file yet?</h3><p><a href="explore.html">Search real models</a> from several libraries at once, or start with <a href="https://cadalogue.co.uk/s/">popular things to print</a>.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/viewer-ui.js"></script>
+<script src="assets/js/pages/viewer.js"></script>
+</body>
+</html>

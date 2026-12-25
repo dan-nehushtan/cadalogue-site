@@ -550,6 +550,10 @@
     const inner = new T.Group();
     const r = window.CATALOG.rng(model.seed || 7);
     (G[model.shape] || G.cube)(inner, mat, r, model.opts || {}, model.seed || 7);
+    return normalise(inner, mat);
+  }
+  /* centred on the plate, longest side 2.1 units */
+  function normalise(inner, mat) {
     const box = new T.Box3().setFromObject(inner), size = box.getSize(new T.Vector3());
     const s = 2.1 / Math.max(size.x, size.y, size.z);
     inner.scale.setScalar(s);
@@ -558,6 +562,24 @@
     const outer = new T.Group(); outer.add(inner);
     outer.userData = { mat, height: b2.max.y - b2.min.y, radius: b2.getSize(new T.Vector3()).length() / 2 };
     return outer;
+  }
+  /* someone's own model: mesh = { pos: Float32Array (9 per triangle, mm, y up), nor: Int8Array } */
+  function fromMesh(mesh, mat) {
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(mesh.pos, 3));
+    g.setAttribute('normal', new T.BufferAttribute(mesh.nor, 3, true));
+    const inner = new T.Group(); add(inner, g, mat);
+    return normalise(inner, mat);
+  }
+  /* one of our shapes as the triangles an STL would hold: z up, longest side = longest mm (the viewer's example) */
+  function toMesh(model, longest) {
+    const obj = build(model), k = longest / 2.1, parts = [];
+    obj.updateMatrixWorld(true);
+    obj.traverse(o => { if (o.isMesh) { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrixWorld); parts.push(g); } });
+    const n = parts.reduce((a, g) => a + g.attributes.position.array.length, 0), pos = new Float32Array(n); let i = 0;
+    parts.forEach(g => { const a = g.attributes.position.array; for (let j = 0; j < a.length; j += 3) { pos[i++] = a[j] * k; pos[i++] = -a[j + 2] * k; pos[i++] = a[j + 1] * k; } g.dispose(); });
+    disposeObj(obj);
+    return pos;
   }
   function disposeObj(obj) {
     const seen = new Set();
@@ -725,7 +747,8 @@
     return g;
   }
 
-  /* ---------- interactive viewer (model page) ---------- */
+  /* ---------- interactive viewer (model page and STL viewer) ----------
+     opts.mesh = the visitor's own model (then opts.color and opts.longest, in mm, are needed) */
   function viewer(el, model, opts) {
     opts = opts || {};
     const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
@@ -740,15 +763,20 @@
     let dark = document.documentElement.dataset.theme !== 'light';
     let bed = plate(dark); scene.add(bed);
     const camera = new T.PerspectiveCamera(35, 1, 0.05, 200);
-    let obj = build(model, opts.color); scene.add(obj);
+    let obj = opts.mesh ? fromMesh(opts.mesh, makeMaterial(opts.color, true)) : build(model, opts.color); scene.add(obj);
     const nz = nozzle(); scene.add(nz);
-    const ghostMat = new T.MeshBasicMaterial({ color: 0x8ea2ff, wireframe: true, transparent: true, opacity: 0.14 });
+    // wire outline of the unprinted part; a plain see-through one for detailed files (wires would be a solid blur)
+    const ghostMat = opts.mesh ? new T.MeshBasicMaterial({ color: 0x8ea2ff, transparent: true, opacity: 0.1, depthWrite: false }) : new T.MeshBasicMaterial({ color: 0x8ea2ff, wireframe: true, transparent: true, opacity: 0.14 });
     let ghost = null;
     // real size: the shape's proportions, scaled so its longest side = the listed size
-    const sizeU = new T.Box3().setFromObject(obj).getSize(new T.Vector3());
-    const longest = Math.max.apply(null, model.size || [100]);
-    const mmPerU = longest / Math.max(sizeU.x, sizeU.y, sizeU.z), upm = 1 / mmPerU;
-    const sizeMm = { x: Math.round(sizeU.x * mmPerU), y: Math.round(sizeU.z * mmPerU), z: Math.round(sizeU.y * mmPerU) }; // x × y footprint, z height
+    let upm, real, sizeMm;
+    function measure(longest) {
+      const u = new T.Box3().setFromObject(obj).getSize(new T.Vector3()), mm = longest / Math.max(u.x, u.y, u.z);
+      upm = 1 / mm;
+      real = { x: u.x * mm, y: u.z * mm, z: u.y * mm }; // x × y footprint, z height
+      sizeMm = { x: Math.round(real.x), y: Math.round(real.y), z: Math.round(real.z) };
+    }
+    measure(opts.longest || Math.max.apply(null, model.size || [100]));
     const f = frame(camera, obj, new T.Vector3(1.3, 0.75, 1.6));
     const st = { theta: Math.atan2(1.3, 1.6), phi: Math.acos(0.75 / Math.hypot(1.3, 0.75, 1.6)), dist: f.dist, min: f.dist * 0.4, max: f.dist * 2.5, vt: 0, vp: 0, idle: 999, auto: !REDUCED };
     let home = { theta: st.theta, phi: st.phi, dist: st.dist };
@@ -774,9 +802,12 @@
       nz.visible = clip < 1; nz.position.y = y;
       if (rig) rig.userData.gantry.position.y = y + 0.42;
     }
+    const flat = (m, p) => m.x <= p.w + 0.05 && m.y <= p.d + 0.05;
+    const turned = (m, p) => m.y <= p.w + 0.05 && m.x <= p.d + 0.05;
     function fitsIn(p) {
       if (!p) return true;
-      return sizeMm.z <= p.h && ((sizeMm.x <= p.w && sizeMm.y <= p.d) || (sizeMm.y <= p.w && sizeMm.x <= p.d));
+      const m = opts.mesh ? real : sizeMm, e = 0.05;
+      return m.z <= p.h + e && (flat(m, p) || turned(m, p));
     }
     function reframe() {
       touch(true);
@@ -788,12 +819,16 @@
       target = tgt; homeTarget = tgt.clone();
       Object.assign(st, { dist, min: dist * 0.25, max: dist * 2.5, idle: 0 });
       home = { theta: st.theta, phi: st.phi, dist };
+      camera.near = Math.max(0.02, dist * 0.005); camera.far = Math.max(200, dist * 2.5 + R * 4); camera.updateProjectionMatrix(); // small parts in big printers
       const sc = Math.max(3, R * 1.3), c = key.shadow.camera; c.left = c.bottom = -sc; c.right = c.top = sc; c.far = Math.max(30, R * 8); c.updateProjectionMatrix();
       key.position.set(3, 6, 4).multiplyScalar(Math.max(1, R / 2.2));
     }
     function setPrinterInternal(p) {
       if (rig) { scene.remove(rig); rig.traverse(o => { if (o.geometry) o.geometry.dispose(); }); rig = null; }
       printer = p || null;
+      // turn it a quarter on the plate when that's the only way it fits
+      obj.rotation.y = printer && !flat(real, printer) && turned(real, printer) ? PI / 2 : 0;
+      if (ghost) ghost.rotation.y = obj.rotation.y;
       if (printer) { rig = printerRig(printer, upm, dark, fitsIn(printer)); rig.visible = plateOn; scene.add(rig); }
       bed.visible = plateOn && !printer;
       applyClip(); reframe();
@@ -841,6 +876,17 @@
       /* printer: null for the plain plate */
       setPrinter(p) { setPrinterInternal(p); return fitsIn(p); },
       fits: fitsIn,
+      /* the visitor's own model: show another mesh, or the same one tipped over (keeps colour and view options) */
+      setMesh(mesh, longest) {
+        const mat = obj.userData.mat, p = printer;
+        play = null; clip = null;
+        scene.remove(obj); if (ghost) { scene.remove(ghost); ghost = null; }
+        obj.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+        obj = fromMesh(mesh, mat); scene.add(obj);
+        measure(longest); setPrinterInternal(p);
+      },
+      setLongest(mm) { obj.rotation.y = 0; measure(mm); setPrinterInternal(printer); },
+      realMm() { return Object.assign({}, real); },
       sizeMm() { return Object.assign({}, sizeMm); },
       /* print progress: k in 0..1 (null = finished model) */
       setClip(k) { play = null; clip = k == null ? null : Math.max(0, Math.min(1, k)); applyClip(); },
@@ -948,5 +994,5 @@
     return { dispose() { running = false; ro.disconnect(); io.disconnect(); renderer.dispose(); } };
   }
 
-  window.CAD3D = { thumb, viewer, hero, build, SHAPES };
+  window.CAD3D = { thumb, viewer, hero, build, toMesh, SHAPES };
 })();

@@ -95,7 +95,7 @@ body.leaving .curtain { opacity: 1; transition-duration: .25s; }
 .logo b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .nav { display: flex; gap: 4px; }
-.nav a { position: relative; padding: 8px 14px; border-radius: 999px; color: var(--text-2); font-weight: 500; font-size: 14px; transition: color .2s, background .2s; }
+.nav a { position: relative; white-space: nowrap; padding: 8px 14px; border-radius: 999px; color: var(--text-2); font-weight: 500; font-size: 14px; transition: color .2s, background .2s; }
 .nav a:hover { color: var(--text); background: var(--surface-2); }
 .nav a.active { color: var(--text); }
 .nav a.active::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); transform: translateX(-50%); box-shadow: 0 0 10px var(--accent); }
@@ -880,3 +880,43 @@ body:not(:has(.site-header)) { padding-top: var(--header-h); }
 .demo-card .card-body h3 { margin: 2px 0; }
 [hidden] { display: none !important; }
 @media (max-width: 640px) { .coll-topic { margin-bottom: 34px; } .topic-bar .link-arrow { font-size: 13.5px; } .demo-card .card-body h3 { min-height: 0; } }
+
+/* ---------- STL viewer: your own file ---------- */
+.viewer-head { padding-bottom: 8px; }
+.viewer.waiting .viewer-toolbar, .viewer.waiting .viewer-hint { display: none; }
+.sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.drop { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; text-align: center; background: var(--bg-2, var(--bg)); }
+.drop[hidden] { display: none; }
+.drop::before { content: ''; position: absolute; inset: 14px; border: 2px dashed var(--line-2); border-radius: 16px; pointer-events: none; transition: border-color .2s, background .2s; }
+.drop.over::before { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.drop.over * { pointer-events: none; }
+.drop-in { position: relative; display: grid; justify-items: center; gap: 14px; max-width: 420px; }
+.drop-in h2 { font-size: clamp(22px, 3vw, 30px); }
+.drop-in p { color: var(--text-2); }
+.drop-ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: var(--surface-2); color: var(--accent); } .drop-ic svg { width: 32px; height: 32px; }
+.drop-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.drop-in .drop-note { font-size: 13px; color: var(--text-3); }
+.drop-in .drop-err { color: var(--text); font-weight: 500; }
+.drop-spin { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--line-2); border-top-color: var(--accent); animation: dropspin .8s linear infinite; }
+@keyframes dropspin { to { transform: rotate(1turn); } }
+.own-name { font-size: clamp(20px, 2.2vw, 26px); overflow-wrap: anywhere; margin-bottom: 14px; }
+.own-fit { padding: 16px 18px; border-radius: 18px; border: 1px solid var(--line-2); background: var(--surface); margin-bottom: 18px; }
+.own-fit strong { display: flex; align-items: center; gap: 8px; font: 600 18px/1.3 var(--display); } .own-fit strong svg { width: 20px; height: 20px; flex: none; }
+.own-fit p { color: var(--text-2); font-size: 14.5px; margin: 4px 0 0; }
+.own-fit.ok { border-color: rgba(57, 217, 138, .45); background: rgba(57, 217, 138, .08); } .own-fit.ok strong svg { color: #39d98a; }
+.own-fit.bad { border-color: rgba(255, 93, 115, .5); background: rgba(255, 93, 115, .08); }
+.own-fix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.own-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+.own-tools label { display: grid; gap: 6px; font-size: 13px; color: var(--text-3); align-content: start; }
+.own-tools select, .own-tools input { width: 100%; min-width: 0; height: 40px; background: var(--surface-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 14px; }
+.own-pct { display: flex; align-items: center; gap: 6px; }
+.own-tip { grid-column: 1 / -1; display: flex; gap: 8px; } .own-tip .btn { flex: 1; } .own-tip svg { width: 15px; height: 15px; }
+.own-layout .actions { margin: 18px 0 0; }
+.own-help { padding: 72px 0 0; }
+.own-faq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+.own-faq h3 { font-size: 17px; margin-bottom: 8px; } .own-faq p { color: var(--text-2); font-size: 15px; } .own-faq a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 960px) { .own-faq { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .own-faq { grid-template-columns: 1fr; gap: 22px; } .own-help { padding-top: 48px; } .own-tools { grid-template-columns: 1fr 1fr; } .own-tools select, .own-tools input { height: 44px; font-size: 16px; } }
+@media (min-width: 961px) and (max-width: 1080px) { .site-header .wrap { gap: 16px; } .nav { gap: 0; } .nav a { padding: 8px 10px; } .kbd-search { min-width: 0; } .kbd-search kbd { display: none; } .kbd-search { padding-right: 14px; } }
+@media (min-width: 641px) { .viewer-head { padding-top: 36px; } .viewer-head h1 { font-size: clamp(36px, 4.4vw, 54px); margin-top: 8px; } .viewer-head .lead { margin-top: 10px; max-width: 760px; } }
+@media (max-width: 360px) { .drop-ic { display: none; } }
