@@ -29,7 +29,7 @@ CADalogue is the front door to all of them.
 - **Real models, live.** Thingiverse, MyMiniFactory and Sketchfab in one list, plus one-click searches on the rest.
 - **Compare sources.** See where each model lives, who made it and whether it's free.
 - **Today's picks and 50 topic pages,** each with a print tip.
-- **STL viewer.** Drop in your own STL to see its real size inside your printer, check it fits, and drag through the print layer by layer. The file is never uploaded.
+- **STL and 3MF viewer.** Drop in your own file to see its real size inside your printer, check it fits, and drag through the print layer by layer. The file is never uploaded.
 - **Fast and private.** No account, no tracking cookies. Press `Ctrl K` anywhere to search.
 
 ## Screenshots
@@ -54,7 +54,7 @@ If CADalogue saved you a few tabs, **[star this repo](https://github.com/dan-neh
 ## Roadmap
 
 - [x] **v0: the front door.** Live models from three libraries, topic pages, collections, 3D viewer
-- [x] **v1: drop in your own file.** Any STL inside your own printer, to scale, without uploading it
+- [x] **v1: drop in your own file.** Any STL or 3MF inside your own printer, to scale, without uploading it
 - [ ] **Creators: upload once.** One upload, found by everyone searching every library
 - [ ] **Connect Claude.** Send Claude-made parts to CADalogue, or start from a similar parametric model and tweak it instead of designing from scratch
 - [ ] **v2: print-readiness scores.** Overhang, wall-thickness and bed-fit checks as exact filters

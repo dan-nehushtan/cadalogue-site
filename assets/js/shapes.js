@@ -552,6 +552,15 @@
     (G[model.shape] || G.cube)(inner, mat, r, model.opts || {}, model.seed || 7);
     return normalise(inner, mat);
   }
+  /* the angle at which an x × y footprint has most room on printer p's plate, and how many times bigger it could be */
+  function bestTurn(x, y, p) {
+    let best = { r: 0, a: 0 };
+    for (let d = 0; d <= 180; d++) {
+      const a = d * PI / 360, c = Math.cos(a), s = Math.sin(a), r = Math.min(p.w / (x * c + y * s), p.d / (x * s + y * c));
+      if (r > best.r + 1e-9) best = { r, a };
+    }
+    return best;
+  }
   /* centred on the plate, longest side 2.1 units */
   function normalise(inner, mat) {
     const box = new T.Box3().setFromObject(inner), size = box.getSize(new T.Vector3());
@@ -802,12 +811,19 @@
       nz.visible = clip < 1; nz.position.y = y;
       if (rig) rig.userData.gantry.position.y = y + 0.42;
     }
+    /* the angle to lay the model on the plate so it fits: straight, a quarter turn, or (own files) diagonally */
+    function turnFor(p) {
+      if (!p || flat(real, p)) return 0;
+      if (turned(real, p)) return PI / 2;
+      const b = opts.mesh ? bestTurn(real.x, real.y, p) : null;
+      return b && b.r >= 1 ? b.a : 0;
+    }
     const flat = (m, p) => m.x <= p.w + 0.05 && m.y <= p.d + 0.05;
     const turned = (m, p) => m.y <= p.w + 0.05 && m.x <= p.d + 0.05;
     function fitsIn(p) {
       if (!p) return true;
       const m = opts.mesh ? real : sizeMm, e = 0.05;
-      return m.z <= p.h + e && (flat(m, p) || turned(m, p));
+      return m.z <= p.h + e && (flat(m, p) || turned(m, p) || (!!opts.mesh && bestTurn(m.x, m.y, p).r >= 1));
     }
     function reframe() {
       touch(true);
@@ -826,8 +842,7 @@
     function setPrinterInternal(p) {
       if (rig) { scene.remove(rig); rig.traverse(o => { if (o.geometry) o.geometry.dispose(); }); rig = null; }
       printer = p || null;
-      // turn it a quarter on the plate when that's the only way it fits
-      obj.rotation.y = printer && !flat(real, printer) && turned(real, printer) ? PI / 2 : 0;
+      obj.rotation.y = turnFor(printer);
       if (ghost) ghost.rotation.y = obj.rotation.y;
       if (printer) { rig = printerRig(printer, upm, dark, fitsIn(printer)); rig.visible = plateOn; scene.add(rig); }
       bed.visible = plateOn && !printer;
@@ -994,5 +1009,5 @@
     return { dispose() { running = false; ro.disconnect(); io.disconnect(); renderer.dispose(); } };
   }
 
-  window.CAD3D = { thumb, viewer, hero, build, toMesh, SHAPES };
+  window.CAD3D = { thumb, viewer, hero, build, toMesh, bestTurn, SHAPES };
 })();

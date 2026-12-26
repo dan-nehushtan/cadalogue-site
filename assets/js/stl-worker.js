@@ -1,19 +1,32 @@
-/* Reads an STL file (binary or text) off the main thread, so the page never freezes.
- * In: { file } or { raw }  Out: { ok, pos, nor, tris, vol, size } or { error }.
+/* Reads an STL (binary or text) or 3MF file off the main thread, so the page never freezes.
+ * In: { file, touch } or { raw }  Out: { ok, pos, nor, tris, vol, size } or { error }.
+ * A 3MF (read-3mf.js) is in mm and adds { mf: { views, view, group, inside, cuts, count } }; ask for another plate or part with { view }.
  * pos/nor are y-up (STL is z-up), 9 values per triangle, in the file's own units. Nothing leaves the device.
  */
 'use strict';
+let mf = null;
 self.onmessage = async e => {
+  const d = e.data;
   try {
-    let raw = e.data.raw; // the built-in example comes as ready triangles
-    if (!raw) { const buf = await e.data.file.arrayBuffer(); raw = binary(buf) || text(buf); }
-    if (!raw || !raw.length) throw new Error('empty');
-    const out = finish(raw);
+    let raw = d.raw, extra = null; // the built-in example comes as ready triangles
+    if (d.file && await zipped(d.file)) {
+      if (!self.Read3MF) try { importScripts('read-3mf.js'); } catch (err) { throw Object.assign(new Error('offline'), { kind: 'offline' }); }
+      mf = await self.Read3MF.open(d.file, d.touch ? { bytes: 700e6, tris: 3e6 } : { bytes: 3e9, tris: 12e6 });
+    } else if (d.file) { const buf = await d.file.arrayBuffer(); raw = binary(buf) || text(buf); }
+    if (mf) {
+      // a file can list empty parts: start with the first one that has something in it
+      let i = d.view || 0, got = await mf.get(i);
+      if (d.file) while (!got.raw.length && i + 1 < mf.views.length) got = await mf.get(++i);
+      raw = got.raw; extra = { views: mf.views, view: i, group: got.group, inside: got.inside, cuts: got.cuts, count: got.count };
+    }
+    if (!raw || !raw.length) throw Object.assign(new Error('empty'), { kind: mf ? 'empty' : 'unreadable' });
+    const out = finish(raw); if (extra) out.mf = extra;
     self.postMessage(out, [out.pos.buffer, out.nor.buffer]);
   } catch (err) {
-    self.postMessage({ error: err instanceof RangeError ? 'memory' : 'unreadable' });
+    self.postMessage({ error: err.kind || (err instanceof RangeError ? 'memory' : 'unreadable'), is3mf: !!self.Read3MF });
   }
 };
+async function zipped(f) { const b = new Uint8Array(await f.slice(0, 4).arrayBuffer()); return b[0] === 80 && b[1] === 75 && b[2] === 3 && b[3] === 4; }
 
 function binary(buf) {
   if (buf.byteLength < 84) return null;

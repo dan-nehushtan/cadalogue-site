@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "site": {
     "url": "https://cadalogue.co.uk/",
     "repo": "dan-nehushtan/cadalogue-site"
@@ -84,7 +84,7 @@
         "TikTok": false,
         "YouTube Shorts": false
       },
-      "caption": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nWorks with any STL file: free, no sign-up, nothing uploaded. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue\n\nWorks with your own files too: drop in any STL. It never leaves your device."
+      "caption": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nWorks with any STL or 3MF: free, no sign-up, nothing uploaded. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue\n\nWorks with your own files too: drop in any STL or 3MF. It never leaves your device."
     },
     {
       "type": "video",
@@ -98,7 +98,7 @@
         "TikTok": false,
         "YouTube Shorts": false
       },
-      "caption": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\nWorks with your own files too: drop in any STL. It never leaves your device.\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "caption": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\nWorks with your own files too: drop in any STL or 3MF. It never leaves your device.\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
     },
     {
       "type": "video",
@@ -112,7 +112,7 @@
         "TikTok": false,
         "YouTube Shorts": false
       },
-      "caption": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\nWorks with your own files too: drop in any STL. It never leaves your device.\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "caption": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\nWorks with your own files too: drop in any STL or 3MF. It never leaves your device.\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
     },
     {
       "type": "image",
@@ -197,6 +197,10 @@
         },
         {
           "t": "Drop in your own STL: size, fit check and layers (/viewer)",
+          "done": true
+        },
+        {
+          "t": "3MF files too: Bambu/Orca/Prusa projects, plates and single parts",
           "done": true
         }
       ]
@@ -308,7 +312,7 @@
           "done": false
         },
         {
-          "t": "Reddit post about the STL viewer (text in the captions list; read the subreddit's self-promotion rules first)",
+          "t": "Reddit post about the STL and 3MF viewer (text in the captions list; read the subreddit's self-promotion rules first)",
           "done": false
         }
       ]
@@ -354,9 +358,9 @@
   },
   "captions": [
     {
-      "post": "Reddit: the STL viewer",
+      "post": "Reddit: the STL and 3MF viewer",
       "platform": "r/3Dprinting (check its self-promotion rules first)",
-      "text": "Title: I made a free page that shows if an STL fits your printer before you slice it\n\nI kept downloading models only to find they were too big for my bed. So I made a page where you drop in an STL and it shows the part to scale inside your printer.\n\n- 19 printers, or type your own bed size\n- If it's too big, it tells you whether laying it on its side works, or what % to shrink it to\n- Drag a slider to see the print at any layer\n- Handles files saved in inches\n\nNo account, and the file isn't uploaded: it all runs in your browser. STL only for now.\n\nhttps://cadalogue.co.uk/viewer\n\nWhat's missing? Happy to add printers if yours isn't there."
+      "text": "Title: I made a free page that shows if an STL or 3MF fits your printer before you slice it\n\nI kept downloading models only to find they were too big for my bed. So I made a page where you drop in an STL or 3MF and it shows the part to scale inside your printer.\n\n- 19 printers, or type your own bed size\n- If it's too big, it tells you whether laying it on its side works, or what % to shrink it to\n- Drag a slider to see the print at any layer\n- Opens Bambu, Orca and Prusa projects, and checks each plate or part\n- Handles files saved in inches\n\nNo account, and the file isn't uploaded: it all runs in your browser.\n\nhttps://cadalogue.co.uk/viewer\n\nWhat's missing? Happy to add printers if yours isn't there."
     },
     {
       "post": "1 · Launch reel (ready: cadalogue-reel.mp4)",
@@ -391,7 +395,7 @@
     {
       "post": "4 · Using CADalogue (full walkthrough) (ready: reel-2-walkthrough.mp4)",
       "platform": "Instagram",
-      "text": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nWorks with any STL file: free, no sign-up, nothing uploaded. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue\n\nWorks with your own files too: drop in any STL. It never leaves your device."
+      "text": "Will it fit YOUR printer? Check before you download 👀\n\n🖨️ Pick your printer and see the model inside it, to scale\n🔄 Spin it, view the wireframe, try your filament colour\n▶️ Hit Print it, then drag to any layer\n\nWorks with any STL or 3MF: free, no sign-up, nothing uploaded. Link in bio 🔗\nWhich printer do you have? 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue\n\nWorks with your own files too: drop in any STL or 3MF. It never leaves your device."
     },
     {
       "post": "4 · Using CADalogue (full walkthrough) (ready: reel-2-walkthrough.mp4)",
@@ -401,17 +405,17 @@
     {
       "post": "5 · Will it fit? (ready: reel-3-will-it-fit.mp4)",
       "platform": "Instagram",
-      "text": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\nWorks with your own files too: drop in any STL. It never leaves your device.\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "text": "Too big for the A1 mini. Fits the P1S. ✅\n\nPick your printer and see the model inside it, to scale, before you waste filament. 19 printers built in, or type your own size.\n\nWorks with your own files too: drop in any STL or 3MF. It never leaves your device.\n\nFree, no sign-up. Link in bio 🔗\nIs your printer on the list? Tell me and I'll add it 👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
     },
     {
       "post": "5 · Will it fit? (ready: reel-3-will-it-fit.mp4)",
       "platform": "TikTok",
-      "text": "Too big for the A1 mini, fits the P1S ✅ Is your printer on the list? 👇 #3dprinting #bambulab #a1mini #p1s #3dprinter\n\nWorks with your own files too: drop in any STL. It never leaves your device."
+      "text": "Too big for the A1 mini, fits the P1S ✅ Is your printer on the list? 👇 #3dprinting #bambulab #a1mini #p1s #3dprinter\n\nWorks with your own files too: drop in any STL or 3MF. It never leaves your device."
     },
     {
       "post": "6 · Drag the print (ready: reel-4-print-slider.mp4)",
       "platform": "Instagram",
-      "text": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\nWorks with your own files too: drop in any STL. It never leaves your device.\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
+      "text": "Scrub through a 3D print like a video ⏯️\n\nPress Print it, then drag to any layer and see what's printed and what's still to come.\n\nWorks with your own files too: drop in any STL or 3MF. It never leaves your device.\n\nFree, no sign-up. Link in bio 🔗\nWhat layer do your prints usually fail at? 😅👇\n\n#3dprinting #3dprinter #3dprinted #stl #bambulab #prusa #creality #3dprintingcommunity #maker #cadalogue"
     },
     {
       "post": "6 · Drag the print (ready: reel-4-print-slider.mp4)",
